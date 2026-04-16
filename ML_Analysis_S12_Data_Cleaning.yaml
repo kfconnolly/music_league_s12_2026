@@ -1,0 +1,3505 @@
+schemaVersion: 3
+meta:
+  sourceVersionId: 019d93fd-f36b-7000-8a7e-ffb96e8eab5b # DO NOT CHANGE - Hex uses this to match up project versions when reimporting the file
+  description: Revamping Season 2 ML Analysis and taking a look at Season 12 results
+  projectId: 0198e6a1-9940-7002-916c-feccbb54da43 # DO NOT CHANGE - Unique ID of the project from which this file was generated
+  title:  🪩 Music League Analysis - Season 12 Data Cleaning
+  timezone: null
+  appTheme: SYS_PREF
+  codeLanguage: PYTHON
+  status: null
+  categories: []
+  castDecimalsDefault: true
+  hexType: PROJECT
+  allowExecutionReordering: true
+  prerunApp: false
+  autoRerunApp: true
+  cachePublishedAppState: true
+  logicQueryCacheTimeout: null
+  publishedQueryCacheTimeout: null
+  refreshStalePublishedApp: null
+projectAssets:
+  dataConnections: []
+  envVars: []
+  secrets:
+    - secretName: apify_spotify_scraper_token
+    - secretName: spotify_client_secret
+sharedAssets:
+  secrets:
+    - secretName: google_service_account_json
+  vcsPackages: []
+  dataConnections:
+    - dataConnectionId: 42e709ae-0e41-4359-917d-b6f5b9f05b2c # inq-warehouse (bigquery)
+  externalFileIntegrations: []
+cells:
+  - cellType: COLLAPSIBLE
+    cellId: 019915df-475d-7aae-84a9-c0d5d1cfc4a1 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: 📄 Docs & Notes
+    config:
+      labelStyle: AUTO
+      cells:
+        - cellType: TEXT
+          cellId: 0198e6a1-ba73-7ee1-ad59-1cda9d8a8f0b
+          cellLabel: null
+          config:
+            richText:
+              - type: blockquote
+                children:
+                  - bold: true
+                    text: "Original Links:"
+                  - text: " "
+                  - url: https://lookerstudio.google.com/reporting/ea3f4e7a-6781-417f-8cc3-93221971fb53/page/BvnuC
+                    type: a
+                    children:
+                      - text: Dashboard
+                  - text: " , manually cleaned up "
+                  - url: https://docs.google.com/spreadsheets/d/1P_-uFl5WQUHUEyfthVpvtRzCVVABEvseNSlkp7jGUKc/edit?gid=955298204#gid=955298204
+                    type: a
+                    children:
+                      - text: Google Sheet
+                  - text: ", Music League outputs "
+                  - url: https://docs.google.com/spreadsheets/d/1prGw1_4iLRXKyi3i1jg-mIK5snuid8hXzfT5eO5dqKM/edit?gid=0#gid=0
+                    type: a
+                    children:
+                      - text: Google Sheet
+                  - text: " (this is what is used in the cells below)"
+              - type: p
+                children:
+                  - text: "Meeting Notes: "
+                  - url: https://docs.google.com/document/d/1dBV-ci2brsJ73OZ5YshOh9xLPlGhyizGBtnjt3gx57g/edit?tab=t.0
+                    type: a
+                    children:
+                      - text: Google Docs
+                  - text: ""
+              - type: h3
+                children:
+                  - text: What's Available Where
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "✅️   "
+                          - bold: true
+                            text: Music League
+                          - text: " subscribers can download the data for an entire season in 1 click; includes submissions, votes, other ML metadata, and the Spotify URI"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "✅️   "
+                          - bold: true
+                            text: Spotify API
+                          - text: " is still going strong; "
+                          - url: https://developer.spotify.com/documentation/web-api/reference/get-audio-features
+                            type: a
+                            children:
+                              - text: Audio Features
+                          - text: " and "
+                          - url: https://developer.spotify.com/documentation/web-api/reference/get-recommendation-genres
+                            type: a
+                            children:
+                              - text: Genres
+                          - text: " available"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "✅️   "
+                          - bold: true
+                            text: Spotify Streams
+                          - text: " not available through Spotify API, so using the Spotify Play Count Scraper on Apify ("
+                          - url: https://console.apify.com/actors/YZhD6hYc8daYSWXKs/input
+                            type: a
+                            children:
+                              - text: console
+                          - text: " for manual inputs, "
+                          - url: https://apify.com/beatanalytics/spotify-play-count-scraper/api/python
+                            type: a
+                            children:
+                              - text: API access docs
+                          - text: )
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: "Some other potential non-Spotify APIs (from "
+                                  - url: https://stackoverflow.com/questions/75951579/how-to-get-total-streams-of-the-song-spotify-web-api
+                                    type: a
+                                    children:
+                                      - text: this
+                                  - text: " StackOverflow thread and elswhere):"
+                              - type: ul
+                                children:
+                                  - type: li
+                                    children:
+                                      - type: lic
+                                        children:
+                                          - text: "plays — "
+                                          - url: https://apify.com/beatanalytics/spotify-play-count-scraper
+                                            type: a
+                                            children:
+                                              - text: https://apify.com/beatanalytics/spotify-play-count-scraper
+                                          - text: ""
+                                      - type: ul
+                                        children:
+                                          - type: li
+                                            children:
+                                              - type: lic
+                                                children:
+                                                  - text: ""
+                                                  - url: https://docs.apify.com/api/v2/actors-actor-runs
+                                                    type: a
+                                                    children:
+                                                      - text: https://docs.apify.com/api/v2/actors-actor-runs
+                                                  - text: ""
+                                  - type: li
+                                    children:
+                                      - type: lic
+                                        children:
+                                          - text: "plays — "
+                                          - url: https://rapidapi.com/music-metrics-music-metrics-default/api/spotify-track-streams-playback-count1
+                                            type: a
+                                            children:
+                                              - text: https://rapidapi.com/music-metrics-music-metrics-default/api/spotify-track-streams-playback-count1
+                                          - text: ""
+                                  - type: li
+                                    children:
+                                      - type: lic
+                                        children:
+                                          - text: monthy listeners — 
+                                          - url: https://apify.com/augeas/spotify-monthly-listeners
+                                            type: a
+                                            children:
+                                              - text: https://apify.com/augeas/spotify-monthly-listeners
+                                          - text: ""
+                                  - type: li
+                                    children:
+                                      - type: lic
+                                        children:
+                                          - text: "👉️ can try "
+                                          - url: https://developer.spotify.com/documentation/web-api/reference/get-track
+                                            type: a
+                                            children:
+                                              - text: "Spotify's "
+                                              - code: true
+                                                text: popularity
+                                              - text: " measure "
+                                          - text: instead, but not exactly the same
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "❌️  "
+                          - bold: true
+                            text: " Billboard Charts"
+                          - text: " may or may not be available via an API, needs more research"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: "❌️ Only "
+                                  - url: https://github.com/guoguo12/billboard-charts
+                                    type: a
+                                    children:
+                                      - text: reasonable scraper
+                                  - text: " I could find doesn't work because Billboard now requires a pro account to even see the lists on the website. So this scraper is essentially deprecated. No other viable, free option at this moment. "
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: 👉️ in interim, use ChatGPT to get list of results
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: There's no current Hex feature that executes a Hex agent call from a cell, need to execute via the chat; otherwise could have automated adding the results from the agent
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "❌️ "
+                          - bold: true
+                            text: Can't get Spotify genres for all artists
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: Manual method here ensures that more artists get genres assigned AND that we like/agree with the genre assignment
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: "Since we can't get these ahead of the Hex final export, will have to add any genre-related flags after the Hex file has been downloaded/added to Google Sheet (is_rock, is_pop,etc) "
+              - type: p
+                children:
+                  - bold: true
+                    text: Other Resources
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: ""
+                          - url: https://www.ottscrape.com/best-methods-scrape-billboard-spotify-data-with-python.php
+                            type: a
+                            children:
+                              - text: https://www.ottscrape.com/best-methods-scrape-billboard-spotify-data-with-python.php
+                          - text: ""
+              - type: h3
+                children:
+                  - text: "To Do "
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "☑️ "
+                          - id: 0198e6a5-77b6-7ee1-ad5e-fa9be017201d
+                            type: mention
+                            value: 888f2bc8-864b-48f2-a069-4c256acfb2cc
+                            userId: 888f2bc8-864b-48f2-a069-4c256acfb2cc
+                            children:
+                              - text: ""
+                                strikethrough: true
+                            mentionType: user
+                            previewText: Hawk Shannon
+                          - text: " download Music League files and consolidate into Google Sheet for easier sharing"
+                            strikethrough: true
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "☑️ "
+                          - id: 0198e6ad-4bad-7ee1-ad6a-80d630624b84
+                            type: mention
+                            value: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            userId: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            children:
+                              - text: ""
+                                strikethrough: true
+                            mentionType: user
+                            previewText: Kate Connolly
+                          - text: " research streams and charts APIs"
+                            strikethrough: true
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "☑️ "
+                          - id: 01991b92-14c6-7dd7-955e-4e9eadaf9b81
+                            type: mention
+                            value: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            userId: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            children:
+                              - text: ""
+                                strikethrough: true
+                            mentionType: user
+                            previewText: Kate Connolly
+                          - text: " draft code for Spotify Plays API"
+                            strikethrough: true
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "☑️ "
+                            strikethrough: true
+                          - id: 019a5aa8-dedd-7333-aa9d-874b7863a332
+                            type: mention
+                            value: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            userId: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            children:
+                              - text: ""
+                                strikethrough: true
+                            mentionType: user
+                            previewText: Kate Connolly
+                          - text: " get song years from Spotify API"
+                            strikethrough: true
+              - type: p
+                children:
+                  - text: ""
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "❌️ "
+                          - id: 019a5aac-61f8-7333-aa9f-9df189c6d663
+                            type: mention
+                            value: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            userId: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            children:
+                              - text: ""
+                            mentionType: user
+                            previewText: Kate Connolly
+                          - text: " AUTOMATE - did losing song have higher chart position than winning song"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: can't do this one since we can't automate getting the chart positions
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "☑️ "
+                            strikethrough: true
+                          - id: 019a5aae-91be-7333-aaa0-b0abca7e607e
+                            type: mention
+                            value: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            userId: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            children:
+                              - text: ""
+                                strikethrough: true
+                            mentionType: user
+                            previewText: Kate Connolly
+                          - text: " AUTOMATE - would have won/tied for win if voted"
+                            strikethrough: true
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "◻️ "
+                          - id: 019cbfb1-a243-7222-9655-e246a3ca789d
+                            type: mention
+                            value: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            userId: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            children:
+                              - text: ""
+                            mentionType: user
+                            previewText: Kate Connolly
+                          - text: " AUTOMATE down voting when it's available"
+              - type: p
+                children:
+                  - text: ""
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "☑️  "
+                            strikethrough: true
+                          - id: 019a5aae-ef08-7333-aaa1-96f20a7915a4
+                            type: mention
+                            value: 888f2bc8-864b-48f2-a069-4c256acfb2cc
+                            userId: 888f2bc8-864b-48f2-a069-4c256acfb2cc
+                            children:
+                              - text: ""
+                                strikethrough: true
+                            mentionType: user
+                            previewText: Hawk Shannon
+                          - text: " MANUAL - finalize genre categories"
+                            strikethrough: true
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "☑️  "
+                            strikethrough: true
+                          - id: 019a5aae-ef08-7333-aaa1-96f20a7915a4
+                            type: mention
+                            value: 888f2bc8-864b-48f2-a069-4c256acfb2cc
+                            userId: 888f2bc8-864b-48f2-a069-4c256acfb2cc
+                            children:
+                              - text: ""
+                                strikethrough: true
+                            mentionType: user
+                            previewText: Hawk Shannon
+                          - text: " MANUAL - did losing song have higher chart position than winning song"
+                            strikethrough: true
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "☑️  "
+                            strikethrough: true
+                          - id: 019a5aae-ef08-7333-aaa1-96f20a7915a4
+                            type: mention
+                            value: 888f2bc8-864b-48f2-a069-4c256acfb2cc
+                            userId: 888f2bc8-864b-48f2-a069-4c256acfb2cc
+                            children:
+                              - text: ""
+                                strikethrough: true
+                            mentionType: user
+                            previewText: Hawk Shannon
+                          - text: " MANUAL - would have won/tied for win if voted"
+                            strikethrough: true
+              - type: p
+                children:
+                  - text: ""
+                    strikethrough: true
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "◻️ "
+                          - id: 01991633-a739-7aae-84b2-04ac23fa2b8b
+                            type: mention
+                            value: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            userId: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            children:
+                              - text: ""
+                            mentionType: user
+                            previewText: Kate Connolly
+                          - text: " draft Hex code to automate Sheets cleanup in Hex"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "◻️ "
+                          - id: 0198e6a5-afa4-7ee1-ad5f-91afd6814f7e
+                            type: mention
+                            value: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            userId: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            children:
+                              - text: ""
+                            mentionType: user
+                            previewText: Kate Connolly
+                          - text: " (future idea for R practice) draft up some "
+                          - url: https://www.rcharlie.com/spotifyr/
+                            type: a
+                            children:
+                              - text: spotifyr
+                          - text: " code for accessing Spotify API"
+              - type: p
+                children:
+                  - text: ""
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "☑️ "
+                            strikethrough: true
+                          - id: 01991633-a739-7aae-84b2-04ac23fa2b8b
+                            type: mention
+                            value: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            userId: b6b37b8c-d4c0-459a-aa7a-e2f9b5a0e893
+                            children:
+                              - text: ""
+                                strikethrough: true
+                            mentionType: user
+                            previewText: Kate Connolly
+                          - text: " mock up some Hex cells with charts or analysis "
+                            strikethrough: true
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - bold: true
+                                    text: "✨️ HERE: "
+                                  - url: https://app.hex.tech/1f632508-3307-4435-a6fa-d4a9fb0232bf/hex/Music-League-Analysis---Season-12-Exploration-032vn5v7sN8Ia09OB5PWO1/draft/logic#3-they-favor-rock-over-pop
+                                    type: a
+                                    children:
+                                      - bold: true
+                                        text: https://app.hex.tech/1f632508-3307-4435-a6fa-d4a9fb0232bf/hex/Music-League-Analysis---Season-12-Exploration-032vn5v7sN8Ia09OB5PWO1/draft/logic#3-they-favor-rock-over-pop
+                                  - bold: true
+                                    text: " "
+              - type: p
+                children:
+                  - text: ""
+  - cellType: COLLAPSIBLE
+    cellId: 019915dd-6e77-7aae-84a6-cb99fa445413 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: 🏗️  Google Sheet Set Up
+    config:
+      labelStyle: H2
+      cells:
+        - cellType: TEXT
+          cellId: 019915de-335a-7aae-84a7-b2948faf73ef
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: " >> Hawk's OG Sheet: "
+                  - url: https://docs.google.com/spreadsheets/d/1ivZ0hkCJcw8BnDK1FajsLyb2nXn0AKiXykSfNplOuU8/edit?gid=0#gid=0
+                    type: a
+                    children:
+                      - text: https://docs.google.com/spreadsheets/d/1ivZ0hkCJcw8BnDK1FajsLyb2nXn0AKiXykSfNplOuU8/edit?gid=0#gid=0
+                  - text: ""
+              - type: paragraph
+                children:
+                  - text: ">> Exports from ML + cleanup TESTER: "
+                  - url: https://docs.google.com/spreadsheets/d/1prGw1_4iLRXKyi3i1jg-mIK5snuid8hXzfT5eO5dqKM/edit?gid=1651644784#gid=1651644784
+                    type: a
+                    children:
+                      - text: https://docs.google.com/spreadsheets/d/1prGw1_4iLRXKyi3i1jg-mIK5snuid8hXzfT5eO5dqKM/edit?gid=1651644784#gid=1651644784
+                  - text: ""
+        - cellType: TEXT
+          cellId: 0199163a-33e1-7aae-84b3-4cbe51d8c183
+          cellLabel: null
+          config:
+            richText:
+              - type: h3
+                children:
+                  - text: ⬇️ Download Music League Files
+              - type: p
+                children:
+                  - text: ""
+              - type: h4
+                children:
+                  - text: 1) Go to the completed Music League Season that you are interested in, select 3 dot menu on righthand side, and click 'Export Data'. This will download a zip file to your device.
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "There are 2 main files with separate grains:"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: " "
+                                  - code: true
+                                    text: submissions
+                                  - text: " file has a grain of one row per submitted song. It aggregates votes received per song.  "
+                              - type: ul
+                                children:
+                                  - type: li
+                                    children:
+                                      - type: lic
+                                        children:
+                                          - text: This is useful for understanding broader trends of what songs were submitted, how they performed, and any metadata patterns.
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: " "
+                                  - code: true
+                                    text: votes
+                                  - text: " file has a grain of one row per song per voter."
+                              - type: ul
+                                children:
+                                  - type: li
+                                    children:
+                                      - type: lic
+                                        children:
+                                          - text: "This is useful for understanding individual voter behavior. "
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "The 2 other files provide important keys:"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - code: true
+                                    text: rounds
+                                  - text: " file provides individual round metadata that is referenced in main files"
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - code: true
+                                    text: competitors
+                                  - text: " file provides individual player metadata that is referenced in main files"
+              - type: paragraph
+                children:
+                  - text: ""
+                    underline: true
+              - type: h4
+                children:
+                  - text: 2) Add these exports to a Google Sheet
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Add in the ⚠️original format⚠️. Do not manually change or update anything, all clean up will be handled in cells below. "
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Make the sheet PUBLIC so that you do not have to authenticate to load into the notebook. "
+              - type: p
+                children:
+                  - text: ""
+              - type: p
+                children:
+                  - text: ""
+              - type: hr
+                children:
+                  - text: |+
+                      
+        - cellType: TEXT
+          cellId: 019916f6-6324-7aae-850c-745eefd58c95
+          cellLabel: null
+          config:
+            richText:
+              - type: h3
+                children:
+                  - text: "👉️ Load Google Sheet "
+              - type: paragraph
+                children:
+                  - text: "Put the link of the Google Sheet that contains your Music League exported data in the input field below. "
+        - cellType: TEXT
+          cellId: 019917a2-dd5e-7998-8763-afd04742fb78
+          cellLabel: null
+          config:
+            richText:
+              - type: h4
+                children:
+                  - text: 1) Input Google Sheet URL
+        - cellType: INPUT
+          cellId: 0199164f-046b-7aae-84da-24f244aa26a9
+          cellLabel: ADD Google sheet name
+          config:
+            inputType: TEXT_INPUT
+            name: google_sheet_url
+            outputType: STRING
+            options:
+              multiline: false
+            defaultValue: https://docs.google.com/spreadsheets/d/1prGw1_4iLRXKyi3i1jg-mIK5snuid8hXzfT5eO5dqKM/edit?usp=sharing
+        - cellType: TEXT
+          cellId: 0199165e-76c0-7aae-84e1-1d4a4e8b0945
+          cellLabel: null
+          config:
+            richText:
+              - type: p
+                children:
+                  - text: ""
+              - type: h4
+                children:
+                  - text: 2) Load All Sheet Tabs as Dataframes
+        - cellType: CODE
+          cellId: 0199165e-9d04-7aae-84e2-72dbc5cfc065
+          cellLabel: functions
+          config:
+            source: |-
+              # ----- Create functions
+
+              import pandas as pd
+              import re
+
+              def get_sheet_id(sheet_url: str) -> str:
+                  match = re.search(r"/d/([a-zA-Z0-9-_]+)", sheet_url)
+                  if not match:
+                      raise ValueError("Invalid Google Sheet URL. Could not find sheet ID.")
+                  return match.group(1)
+
+              def load_sheet(sheet_id: str, sheet_name: str = None) -> pd.DataFrame:
+                  """
+                  Loads one sheet (tab) into a DataFrame.
+                  """
+                  csv_url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv"
+                  if sheet_name:
+                      csv_url += f"&sheet={sheet_name}"
+                  return pd.read_csv(csv_url)
+
+              def load_multiple_sheets(sheet_url: str, sheet_names: list) -> dict:
+                  """
+                  Loads multiple sheet tabs into a dictionary of DataFrames.
+                  You must provide the list of tab names you want.
+                  """
+                  sheet_id = get_sheet_id(sheet_url)
+                  dfs = {}
+                  for name in sheet_names:
+                      dfs[name] = load_sheet(sheet_id, name)
+                  return dfs
+        - cellType: CODE
+          cellId: 0199165f-0ed1-7aae-84e3-0515035cb20f
+          cellLabel: load all tabs and create dataframes
+          config:
+            source: |-
+              # ----- Load all tabs and create dataframes for each by executing functions on the Google Sheet that is in the `google_sheet_url` input
+              # ----- Does not automatically detect tab names; couldn't get that code to work quite right, area for improvement
+
+              url = google_sheet_url
+
+              # Suppose you know the tab names ahead of time
+              tab_names = ["rounds", "competitors", "votes", "submissions"]
+
+              # Load all into dictionary
+              sheets = load_multiple_sheets(url, tab_names)
+
+              # Now unpack into separate DataFrames
+              rounds = sheets["rounds"]
+              competitors = sheets["competitors"]
+              votes = sheets["votes"]
+              submissions = sheets["submissions"]
+
+              # Use them like normal DataFrames
+              print(rounds.head())
+              print(competitors.head())
+        - cellType: TEXT
+          cellId: 0199163a-e538-7aae-84b4-8e7bf1533461
+          cellLabel: null
+          config:
+            richText:
+              - type: hr
+                children:
+                  - text: ""
+              - type: p
+                children:
+                  - text: ""
+              - type: h2
+                children:
+                  - text: 🧼 Clean Up & Add Flags
+              - type: p
+                children:
+                  - text: |-
+                      
+                      Cleaning up column names is handled via Python
+              - type: p
+                children:
+                  - text: Creation of any additional fields is handled via SQL
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "To use Dataframe SQL, Remember to select Dataframes as the data source in the SQL cell, per "
+                          - url: https://learn.hex.tech/docs/explore-data/cells/sql-cells/sql-cells-introduction#dataframe-sql
+                            type: a
+                            children:
+                              - text: Hex docs
+                          - text: ""
+              - type: paragraph
+                children:
+                  - text: ""
+                    underline: true
+              - type: hr
+                children:
+                  - text: ""
+                    underline: true
+              - type: p
+                children:
+                  - text: ""
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "adjust column header names, change to:"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: lower case
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: snake case
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "add a "
+                          - code: true
+                            text: round_number
+                          - text: " column to the "
+                          - code: true
+                            text: ROUNDS
+                          - text: " dataframe"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: "can follow the ascending order of "
+                                  - code: true
+                                    text: created
+                                  - text: " field"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "add "
+                          - code: true
+                            text: voter_name
+                          - text: ", "
+                          - code: true
+                            text: round_name
+                          - text: ", and "
+                          - code: true
+                            text: round_number
+                          - text: " to "
+                          - code: true
+                            text: VOTES
+                          - text: " dataframe"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "create the following flags in "
+                          - code: true
+                            text: VOTES
+                          - text: " dataframe:"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - code: true
+                                    text: 3_plus_votes_from_1_voter
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - code: true
+                                    text: 5_plus_votes_from_1_voter
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "add "
+                          - code: true
+                            text: voter_name
+                          - text: ", "
+                          - code: true
+                            text: round_name
+                          - text: ", and "
+                          - code: true
+                            text: round_number
+                          - text: " to "
+                          - code: true
+                            text: SUBMISSIONS
+                          - text: " dataframe"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: "add a "
+                                  - code: true
+                                    text: spotify_id
+                                  - text: " field from the "
+                                  - code: true
+                                    text: spotify_uri
+              - type: p
+                children:
+                  - text: ""
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "create new dataframe "
+                          - code: true
+                            text: VOTE_TOTALS
+                          - text: "  that calculates:"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: "a "
+                                  - code: true
+                                    text: round_rank
+                                  - text: " column that indicates what place that submission received that round"
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: "a "
+                                  - code: true
+                                    text: total_points
+                                  - text: " column that counts the number of votes for a song"
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: "a "
+                                  - code: true
+                                    text: total_voters
+                                  - text: " column that counts the number of voters for a song"
+              - type: p
+                children:
+                  - text: ""
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "create new dataframe "
+                          - code: true
+                            text: DID_NOT_VOTE
+                          - text: " that aggregates for each song in a round:"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: "did a submitter vote in that round ( "
+                                  - code: true
+                                    text: vote_cast
+                                  - text: )
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Create new dataframe "
+                          - code: true
+                            text: NON_VOTER_WINS
+                          - text: " that aggregates for each song in a round:"
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: if someone who didn't vote would have tied or won in that round if they had voted
+              - type: p
+                children:
+                  - text: ""
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Join "
+                          - code: true
+                            text: SUBMISSIONS
+                          - text: " and new tables into one mega table"
+              - type: p
+                children:
+                  - text: ""
+              - type: p
+                children:
+                  - text: ""
+              - type: p
+                children:
+                  - text: "AFTER SPOTIFY & BILLBOARD DATA IS ADDED:"
+                    underline: true
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "in "
+                          - code: true
+                            text: SUBMISSIONS
+                          - text: " table calculate or add: "
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - code: true
+                                    text: higher_or_same_chart_position_as_winner
+                                    strikethrough: true
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - code: true
+                                    text: would_have_won_or_tied_for_win_if_voted
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - code: true
+                                    text: song_year
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: flags for overarching genres (Rock, Pop, Hip Hop, etc.)
+              - type: p
+                children:
+                  - text: ""
+              - type: hr
+                children:
+                  - text: ""
+              - type: p
+                children:
+                  - text: ""
+        - cellType: CODE
+          cellId: 019916f8-6cd0-7aae-8512-f4d7685eca5b
+          cellLabel: clean up column names
+          config:
+            source: |
+              # Convert column names to lowercase
+              rounds.columns = rounds.columns.str.lower()
+              competitors.columns = competitors.columns.str.lower()
+              votes.columns = votes.columns.str.lower()
+              submissions.columns = submissions.columns.str.lower()
+
+              # Replace spaces, hyphens, parentheses with underscores to achieve snake_case
+              rounds.columns = rounds.columns.map(lambda x: x.replace(" ", "_").replace("-", "_"))
+              competitors.columns = competitors.columns.map(lambda x: x.replace(" ", "_").replace("-", "_"))
+              votes.columns = votes.columns.map(lambda x: x.replace(" ", "_").replace("-", "_"))
+              submissions.columns = submissions.columns.map(lambda x: x.replace(" ", "_").replace("-", "_").replace("(", "_").replace(")", "_"))
+
+
+              # Test one out to see that the above changes applied as expected
+              print(submissions.head())
+        - cellType: TEXT
+          cellId: 019916ec-3db3-7aae-8504-5593e9c23819
+          cellLabel: null
+          config:
+            richText:
+              - type: p
+                children:
+                  - text: "Create a round number that corresponds to each round. "
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Remember to select 'Dataframes' as the data source in this SQL cell, per "
+                          - url: https://learn.hex.tech/docs/explore-data/cells/sql-cells/sql-cells-introduction#dataframe-sql
+                            type: a
+                            children:
+                              - text: Hex docs
+                          - text: " (will have to use Dataframe SQL, which is similar to "
+                          - url: https://duckdb.org/docs/stable/sql/functions/overview.html
+                            type: a
+                            children:
+                              - text: DuckDB
+                          - text: ") "
+        - cellType: SQL
+          cellId: 019916e7-da02-7aae-8500-d2378d4518ab
+          cellLabel: create round_number
+          config:
+            source: |-
+              -- remember to select 'Dataframes' as the data source in this SQL cell, per Hex docs
+              -- create a round number that corresponds to each round
+              select
+                  *,
+                  row_number() over (order by created asc) as round_number
+              from rounds
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: rounds_sql_1
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: Created
+                  renameTo: null
+                  size: 163
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Description
+                  renameTo: null
+                  size: 400
+                  wrapText: null
+                  displayFormat: null
+                - originalName: ID
+                  renameTo: null
+                  size: 259
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Name
+                  renameTo: null
+                  size: 131
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Playlist URL
+                  renameTo: null
+                  size: 374
+                  wrapText: null
+                  displayFormat: null
+                - originalName: created
+                  renameTo: null
+                  size: 163
+                  wrapText: null
+                  displayFormat: null
+                - originalName: description
+                  renameTo: null
+                  size: 400
+                  wrapText: null
+                  displayFormat: null
+                - originalName: id
+                  renameTo: null
+                  size: 259
+                  wrapText: null
+                  displayFormat: null
+                - originalName: name
+                  renameTo: null
+                  size: 131
+                  wrapText: null
+                  displayFormat: null
+                - originalName: playlist_url
+                  renameTo: null
+                  size: 374
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 132
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: TEXT
+          cellId: 01991758-6cb6-7aae-8529-fcc2d0f2d2de
+          cellLabel: null
+          config:
+            richText:
+              - type: p
+                children:
+                  - text: "Add "
+                  - code: true
+                    text: voter_name
+                  - text: ", "
+                  - code: true
+                    text: round_name
+                  - text: ", and "
+                  - code: true
+                    text: round_number
+                  - text: " to "
+                  - code: true
+                    text: VOTES
+                  - text: " dataframe"
+              - type: p
+                children:
+                  - text: "Create the following flags in "
+                  - code: true
+                    text: VOTES
+                  - text: " dataframe:"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - code: true
+                            text: 3_plus_votes_from_1_voter
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - code: true
+                            text: 5_plus_votes_from_1_voter
+        - cellType: SQL
+          cellId: 01991755-c3b6-7aae-8520-68b9a752c53d
+          cellLabel: Add fields to VOTES df
+          config:
+            source: |-
+              -- add human-readable names to `votes`
+
+              with votes_join as(
+                  select
+                      votes.spotify_uri,
+                      votes.voter_id,
+                      competitors.name as voter_name,
+                      votes.created,
+                      votes.points_assigned,
+                      votes.comment,
+                      votes.round_id,
+                      rounds_sql_1.name as round_name,
+                      rounds_sql_1.round_number,
+                  
+                  from votes
+                  left join competitors
+                     on votes.voter_id = competitors.id
+                  left join rounds_sql_1
+                      on votes.round_id = rounds_sql_1.id
+              )
+
+              select 
+                  *,
+                  case 
+                      when points_assigned >= 3 then 1
+                      else 0
+                  end as is_3_plus_votes_from_1_voter,
+                  case 
+                      when points_assigned >= 5 then 1
+                      else 0
+                  end as is_5_plus_votes_from_1_voter
+              from votes_join
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: votes_sql_1
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: points_assigned
+              defaultSortIndexColumn: null
+              defaultSortDirection: DESC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: comment
+                  renameTo: null
+                  size: 119
+                  wrapText: null
+                  displayFormat: null
+                - originalName: created
+                  renameTo: null
+                  size: 163
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_3_plus_votes_from_1_voter
+                  renameTo: null
+                  size: 218
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_5_plus_votes_from_1_voter
+                  renameTo: null
+                  size: 218
+                  wrapText: null
+                  displayFormat: null
+                - originalName: points_assigned
+                  renameTo: null
+                  size: 139
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_id
+                  renameTo: null
+                  size: 254
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 121
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 132
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 268
+                  wrapText: null
+                  displayFormat: null
+                - originalName: voter_id
+                  renameTo: null
+                  size: 255
+                  wrapText: null
+                  displayFormat: null
+                - originalName: voter_name
+                  renameTo: null
+                  size: 116
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: TEXT
+          cellId: 01991760-ab2b-7aae-852f-73e907d72e16
+          cellLabel: null
+          config:
+            richText:
+              - type: p
+                children:
+                  - text: "Add "
+                  - code: true
+                    text: voter_name
+                  - text: ", "
+                  - code: true
+                    text: round_name
+                  - text: ", and "
+                  - code: true
+                    text: round_number
+                  - text: " to "
+                  - code: true
+                    text: SUBMISSIONS
+                  - text: " dataframe."
+              - type: p
+                children:
+                  - text: "Derive a "
+                  - code: true
+                    text: spotify_id
+                  - text: " field from the "
+                  - code: true
+                    text: spotify_uri
+                  - text: ", which will be used later in Spotify Plays Scraper. "
+        - cellType: SQL
+          cellId: 01991760-ecdc-7aae-8531-6ddfbd6c00c2
+          cellLabel: Add fields to SUBMISSIONS df
+          config:
+            source: |
+              -- add human-readable names to `votes`
+
+              with submissions_join as(
+                  select
+                      submissions.spotify_uri,
+                      submissions.title,
+                      submissions.artist_s_ as artist_s,
+                      submissions.album,
+                      submissions.submitter_id,
+                      competitors.name as submitter_name,
+                      submissions.round_id,
+                      rounds_sql_1.name as round_name,
+                      rounds_sql_1.round_number,
+                      submissions.created,
+                      submissions.comment,
+                      submissions.visible_to_voters
+
+                  from submissions
+                  left join competitors
+                     on submissions.submitter_id = competitors.id
+                  left join rounds_sql_1
+                      on submissions.round_id = rounds_sql_1.id
+              )
+
+              select 
+                  *,
+                  regexp_extract(spotify_uri, '^(?:[^:]*:){2}(.*)', 1) as spotify_id
+              from submissions_join
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: submissions_sql_1
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: spotify_uri
+              defaultSortIndexColumn: null
+              defaultSortDirection: DESC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: album
+                  renameTo: null
+                  size: 267
+                  wrapText: null
+                  displayFormat: null
+                - originalName: artist_s
+                  renameTo: null
+                  size: 163
+                  wrapText: null
+                  displayFormat: null
+                - originalName: comment
+                  renameTo: null
+                  size: 103
+                  wrapText: null
+                  displayFormat: null
+                - originalName: created
+                  renameTo: null
+                  size: 163
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_id
+                  renameTo: null
+                  size: 254
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 121
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 132
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 264
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_id
+                  renameTo: null
+                  size: 259
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: title
+                  renameTo: null
+                  size: 284
+                  wrapText: null
+                  displayFormat: null
+                - originalName: visible_to_voters
+                  renameTo: null
+                  size: 142
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: TEXT
+          cellId: 0199176e-bf0b-7aae-8539-34130792d384
+          cellLabel: null
+          config:
+            richText:
+              - type: p
+                children:
+                  - text: "Create new dataframe "
+                  - code: true
+                    text: VOTE_TOTALS
+                  - text: "  that calculates:"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "a "
+                          - code: true
+                            text: round_rank
+                          - text: " column that indicates what place that submission received that round"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "a "
+                          - code: true
+                            text: total_points
+                          - text: " column that counts the number of votes for a song"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "a "
+                          - code: true
+                            text: total_voters
+                          - text: " column that counts the number of voters for a song"
+        - cellType: SQL
+          cellId: 0199176e-f42d-7aae-853a-9c2aa2aa5c45
+          cellLabel: Vote totals
+          config:
+            source: |-
+              select
+                  round_id,
+                  round_name,
+                  round_number,
+                  spotify_uri, 
+                  sum(points_assigned) as total_points,
+                  count(distinct voter_id) as total_voters,
+                  row_number() over (partition by round_name order by total_points desc) as round_rank,
+
+              from votes_sql_1
+              group by 1,2,3,4
+              order by round_number asc
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: vote_totals
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: round_id
+                  renameTo: null
+                  size: 254
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 121
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 132
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_rank
+                  renameTo: null
+                  size: 114
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 268
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_voters
+                  renameTo: null
+                  size: 116
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: TEXT
+          cellId: 01991778-012d-7aae-8545-6d21d612fcd2
+          cellLabel: null
+          config:
+            richText:
+              - type: p
+                children:
+                  - text: "Create new dataframe "
+                  - code: true
+                    text: DID_NOT_VOTE
+                  - text: " that aggregates for each song in a round:"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "did a submitter vote in that round ( "
+                          - code: true
+                            text: vote_cast
+                          - text: )
+        - cellType: SQL
+          cellId: 0199177a-6196-7aae-8546-f5376829b0cc
+          cellLabel: did_not_vote Dataframe
+          config:
+            source: |-
+              with distinct_voters as (
+                  select distinct voter_id, round_id
+                  from votes_sql_1
+              ),
+
+              users_join as (
+                  select 
+                      submissions_sql_1.spotify_uri,
+                      submissions_sql_1.title,
+                      submissions_sql_1.submitter_id,
+                      submissions_sql_1.submitter_name,
+                      submissions_sql_1.round_id,
+                      distinct_voters.voter_id,
+
+                  from submissions_sql_1
+                  left join distinct_voters
+                      on submissions_sql_1.submitter_id = distinct_voters.voter_id
+                      and submissions_sql_1.round_id = distinct_voters.round_id
+              )
+
+              select
+                  *,
+                  case  
+                      when voter_id is null then 1
+                      else 0
+                  end as is_did_not_vote
+              from users_join
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: did_not_vote
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: is_did_not_vote
+              defaultSortIndexColumn: null
+              defaultSortDirection: DESC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: is_did_not_vote
+                  renameTo: null
+                  size: 137
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_id
+                  renameTo: null
+                  size: 259
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_id_1
+                  renameTo: null
+                  size: 114
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 121
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 260
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_id
+                  renameTo: null
+                  size: 255
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: title
+                  renameTo: null
+                  size: 343
+                  wrapText: null
+                  displayFormat: null
+                - originalName: voter_id
+                  renameTo: null
+                  size: 255
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: SQL
+          cellId: 019ca0e0-8544-700e-8709-bd68301955fa
+          cellLabel: Non-voter would have won or tied
+          config:
+            source: |-
+              with max_other as (
+                  select
+                      a.round_id,
+                      a.spotify_uri,
+                      max(b.total_points) as max_other_points
+                  from vote_totals a
+                  join vote_totals b
+                      on a.round_id = b.round_id
+                      and a.spotify_uri != b.spotify_uri
+                  group by 1, 2
+              )
+
+              select
+                  submissions_sql_1.spotify_uri,
+                  submissions_sql_1.round_id,
+                  submissions_sql_1.submitter_name,
+                  submissions_sql_1.title,
+                  vote_totals.total_points,
+                  did_not_vote.is_did_not_vote,
+                  case
+                      when did_not_vote.is_did_not_vote = 1
+                           and vote_totals.total_points >= mo.max_other_points then 1
+                      when did_not_vote.is_did_not_vote = 1 then 0
+                      else null
+                  end as would_have_won_or_tied
+              from submissions_sql_1
+              left join did_not_vote
+                  on submissions_sql_1.spotify_uri = did_not_vote.spotify_uri
+                  and submissions_sql_1.round_id = did_not_vote.round_id
+              left join vote_totals
+                  on submissions_sql_1.spotify_uri = vote_totals.spotify_uri
+                  and submissions_sql_1.round_id = vote_totals.round_id
+              left join max_other mo
+                  on submissions_sql_1.spotify_uri = mo.spotify_uri
+                  and submissions_sql_1.round_id = mo.round_id
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: non_voter_wins
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: is_did_not_vote
+              defaultSortIndexColumn: null
+              defaultSortDirection: DESC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: artist_s
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_did_not_vote
+                  renameTo: null
+                  size: 161
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_id
+                  renameTo: null
+                  size: 259
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_id
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: title
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_voters
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: would_have_won_or_tied
+                  renameTo: null
+                  size: 189
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: TEXT
+          cellId: 0199178a-a0bf-7aae-8555-b1b565c53552
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: "Create our final mega dataframe with all Music League info and fields that we've created. "
+        - cellType: SQL
+          cellId: 0199178f-594c-7aae-8559-bdf5e2c93999
+          cellLabel: Mega 1
+          config:
+            source: |-
+              with votes_flags as (
+                  select
+                      spotify_uri,
+                      round_id,
+                      max(is_3_plus_votes_from_1_voter) as is_3_plus_votes_from_1_voter,
+                      max(is_5_plus_votes_from_1_voter) as is_5_plus_votes_from_1_voter
+                  from votes_sql_1
+                  group by 1, 2
+              )
+
+              select
+                  submissions_sql_1.round_number,
+                  submissions_sql_1.round_name,
+                  submissions_sql_1.title,
+                  submissions_sql_1.spotify_uri,
+                  submissions_sql_1.spotify_id,
+                  submissions_sql_1.artist_s,
+                  submissions_sql_1.submitter_name,
+                  vote_totals.total_points,
+                  vote_totals.total_voters,
+                  vote_totals.round_rank,
+                  votes_flags.is_3_plus_votes_from_1_voter,
+                  votes_flags.is_5_plus_votes_from_1_voter,
+                  did_not_vote.is_did_not_vote,
+                  non_voter_wins.would_have_won_or_tied
+
+              from submissions_sql_1
+              left join did_not_vote
+                  on submissions_sql_1.spotify_uri = did_not_vote.spotify_uri
+                  and submissions_sql_1.round_id = did_not_vote.round_id
+              left join vote_totals
+                  on submissions_sql_1.spotify_uri = vote_totals.spotify_uri
+                  and submissions_sql_1.round_id = vote_totals.round_id
+              left join votes_flags
+                  on submissions_sql_1.spotify_uri = votes_flags.spotify_uri
+                  and submissions_sql_1.round_id = votes_flags.round_id
+              left join non_voter_wins
+                  on submissions_sql_1.spotify_uri = non_voter_wins.spotify_uri
+                  and submissions_sql_1.round_id = non_voter_wins.round_id
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: mega_1
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: round_number
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: artist_s
+                  renameTo: null
+                  size: 97
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_3_plus_votes_from_1_voter
+                  renameTo: null
+                  size: 280
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_5_plus_votes_from_1_voter
+                  renameTo: null
+                  size: 280
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 121
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 133
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_rank
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_id
+                  renameTo: null
+                  size: 197
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 258
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: title
+                  renameTo: null
+                  size: 106
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_voters
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: TEXT
+          cellId: 019ca0e5-054b-7bb3-931c-dee09253ecee
+          cellLabel: null
+          config:
+            richText:
+              - type: p
+                children:
+                  - text: "Create new dataframe "
+                  - code: true
+                    text: NON_VOTER_WINS
+                  - text: " that aggregates for each song in a round:"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: if someone who didn't vote would have tied or won in that round if they had voted
+  - cellType: COLLAPSIBLE
+    cellId: 0199154d-0a02-7aae-844a-c630e8b51e21 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: "✅ API: Spotify Streams"
+    config:
+      labelStyle: H2
+      cells:
+        - cellType: TEXT
+          cellId: 01991ba1-2551-7dd7-9577-f660616488a6
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: "This section details how to retrieve the total number of plays or streams that each song has on Spotify. This is useful for assessing popularity. "
+        - cellType: TEXT
+          cellId: 019917cf-57f6-7ee3-be51-8b63741afca2
+          cellLabel: null
+          config:
+            richText:
+              - type: h4
+                children:
+                  - text: "1) Create Spotify URLs "
+              - type: p
+                children:
+                  - text: We don't get the Spotify URLs from the Music League data, only the URI. So we will need to construct a URL using these id-based URIs.
+              - type: p
+                children:
+                  - text: "Remember that DuckDB is a little different SQL style, so the "
+                  - code: true
+                    text: regexp_extract
+                  - text: " syntax is slightly different.  "
+        - cellType: SQL
+          cellId: 019917d1-2c4a-7ee3-be5e-d3d8d6e7b6de
+          cellLabel: Spotify urls
+          config:
+            source: |-
+              select
+                  spotify_uri,
+                  spotify_id,
+                  concat('https://open.spotify.com/track/', spotify_id) as spotify_url
+              from mega_1
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: spotify_urls
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_id
+                  renameTo: null
+                  size: 264
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 264
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_url
+                  renameTo: null
+                  size: 400
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: TEXT
+          cellId: 019917e1-5b60-7dd7-94c7-2556c46aa4c6
+          cellLabel: null
+          config:
+            richText:
+              - type: h4
+                children:
+                  - text: 2) Run Spotify Scraper
+              - type: p
+                children:
+                  - text: To get Spotify plays, we'll use the Spotify Play Count Scraper on Apify (
+                  - url: https://console.apify.com/actors/YZhD6hYc8daYSWXKs/input
+                    type: a
+                    children:
+                      - text: console
+                  - text: " for manual inputs, "
+                  - url: https://apify.com/beatanalytics/spotify-play-count-scraper/api/python
+                    type: a
+                    children:
+                      - text: API access docs
+                  - text: "). The console allows for manual bulk editing or uploading a text file, but we'll use the API to access results for our list of Spotify URLs. "
+              - type: paragraph
+                children:
+                  - text: ""
+              - type: paragraph
+                children:
+                  - text: ℹ️ If you do not already, create a free account on Apify.
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Save your token to a secret in this Hex project's "
+                          - code: true
+                            text: Variables
+                          - text: " tab. "
+        - cellType: CODE
+          cellId: 019917c0-31f1-7ee3-be15-987b893bc347
+          cellLabel: apify token
+          config:
+            source: |-
+              #with open('apify_spotfify_scraper_token.txt', 'r') as f:
+              #        apify_spotify_scraper_token = f.read().strip() # .strip() removes leading/trailing whitespace and newlines
+        - cellType: TEXT
+          cellId: 019917e4-be62-7dd7-94dc-f1920931994d
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: "Then we will run the scraper. Since it will probably be scraping 200+ URLs, the notebook may crash. But should be able to get results and save them to the "
+                  - code: true
+                    text: spotify_plays
+                  - text: " dataframe. "
+        - cellType: CODE
+          cellId: 019917db-e26e-7ee3-be90-a1a556912793
+          cellLabel: null
+          config:
+            source: |
+              !uv pip install apify-client
+
+
+              import pandas as pd
+              from apify_client import ApifyClient
+
+
+              # Initialize the ApifyClient with your Apify API token
+              # Token is defined in `apify_spotify_scraper_token` in cell above
+              client = ApifyClient(apify_spotify_scraper_token)
+
+              # Convert DataFrame column to the format expected by Apify
+              urls_list = [{"url": u} for u in spotify_urls["spotify_url"].dropna().tolist()]
+
+              # Prepare the Actor input
+              run_input = {"urls": urls_list}
+
+              # Run the Actor and wait for it to finish
+              run = client.actor("beatanalytics/spotify-play-count-scraper").call(run_input=run_input)
+
+              # # Fetch and print Actor results
+              # print("💾 Check your data here: https://console.apify.com/storage/datasets/" + run["defaultDatasetId"])
+              # for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+              #     print(item)
+
+              # Collect results into a list
+              spotify_plays_results = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+
+              # Convert results to a dataframe
+              spotify_plays = pd.DataFrame(spotify_plays_results)
+        - cellType: TEXT
+          cellId: 019917ef-90d9-7dd7-9526-68a4854ac751
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: "Join the plays up to our main dataframe, "
+                  - code: true
+                    text: mega_1
+                  - text: ". "
+        - cellType: SQL
+          cellId: 019917ea-1bea-7dd7-9506-a23f77ce0fb5
+          cellLabel: Mega 2
+          config:
+            source: |-
+              select
+                  mega_1.*,
+                  spotify_plays.streamCount as stream_count
+              from mega_1
+              left join spotify_plays
+              on mega_1.spotify_id = spotify_plays.id
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: mega_2
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: artist_s
+                  renameTo: null
+                  size: 163
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_3_plus_votes_from_1_voter
+                  renameTo: null
+                  size: 218
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 121
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 133
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_rank
+                  renameTo: null
+                  size: 114
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_id
+                  renameTo: null
+                  size: 197
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 268
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: title
+                  renameTo: null
+                  size: 241
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_voters
+                  renameTo: null
+                  size: 116
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+  - cellType: COLLAPSIBLE
+    cellId: 01991ba0-7e51-7dd7-9574-1e4b341e4227 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: "✅ API: Spotify API (Year & Genres)"
+    config:
+      labelStyle: H2
+      cells:
+        - cellType: TEXT
+          cellId: 01991ba0-c76c-7dd7-9574-b3ff393a97a8
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: "This section details how to retrieve song metadata from the public Spotify API. We will use it to get information like:"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "The "
+                          - url: https://developer.spotify.com/documentation/web-api/reference/get-track
+                            type: a
+                            children:
+                              - text: year
+                          - text: " a song came out"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Song "
+                          - url: https://developer.spotify.com/documentation/web-api/reference/get-recommendation-genres
+                            type: a
+                            children:
+                              - text: genres
+                          - text: ""
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Song "
+                          - url: https://developer.spotify.com/documentation/web-api/reference/get-audio-features
+                            type: a
+                            children:
+                              - text: audio features
+                          - text: ""
+              - type: p
+                children:
+                  - text: ""
+        - cellType: TEXT
+          cellId: 01991ba3-4aff-7dd7-957d-1a9aeaa7a3b2
+          cellLabel: null
+          config:
+            richText:
+              - type: h4
+                children:
+                  - text: 1) Retrieve the YEAR a song came out.
+              - type: p
+                children:
+                  - text: "Use the "
+                  - url: https://spotipy.readthedocs.io/en/2.25.1/
+                    type: a
+                    children:
+                      - text: spotipy
+                  - text: " Python library. "
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "To authenticate with Spotify, make sure that you have gone to the "
+                          - url: https://developer.spotify.com/dashboard
+                            type: a
+                            children:
+                              - text: developer portal
+                          - text: " to get a client ID and client secret. "
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Add the secret to the Variables in this Hex project. "
+        - cellType: CODE
+          cellId: 01991ba4-2031-7dd7-9580-02be47180a3e
+          cellLabel: Spotify years
+          config:
+            source: |-
+              # !uv pip install spotipy pandas
+
+              import pandas as pd
+              import spotipy
+              from spotipy.oauth2 import SpotifyClientCredentials
+
+              # -------------------------------
+              # 1. Authenticate with Spotify API
+              # -------------------------------
+              # You need to create a Spotify Developer account and set up an app
+              # Get your Client ID and Client Secret from https://developer.spotify.com/dashboard
+              client_id = "820b3036e5e5464b82b3d989f63e86c7"
+              client_secret = spotify_client_secret
+
+              # Use client credentials flow (no user login needed)
+              auth_manager = SpotifyClientCredentials(client_id=client_id, client_secret=client_secret)
+              sp = spotipy.Spotify(auth_manager=auth_manager)
+
+              # -------------------------------
+              # 2. DataFrame with track IDs
+              # -------------------------------
+              # data = {
+              #     "track_id": [
+              #         "3n3Ppam7vgaVa1iaRUc9Lp",  # Example ID
+              #         "7ouMYWpwJ422jRcDASZB7P"   # Another example ID
+              #     ]
+              # }
+              spotify_years = spotify_urls[["spotify_id"]].rename(columns={"spotify_id": "track_id"})
+
+              # -------------------------------
+              # 3. Function to fetch release year
+              # -------------------------------
+              def get_release_year(track_id: str) -> int:
+                  """Fetch the release year of a Spotify track given its track ID."""
+                  track_info = sp.track(track_id)
+                  release_date = track_info["album"]["release_date"]  # Can be YYYY, YYYY-MM, or YYYY-MM-DD
+                  return int(release_date.split("-")[0])  # Always take just the year
+
+              # -------------------------------
+              # 4. Apply function to DataFrame
+              # -------------------------------
+              spotify_years["release_year"] = spotify_years["track_id"].apply(get_release_year)
+
+              print(spotify_years)
+        - cellType: TEXT
+          cellId: 01991bc3-5429-7dd7-95b2-9134815c367d
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: "Join the year up to our main dataframe, "
+                  - code: true
+                    text: mega_2
+                  - text: ". "
+        - cellType: SQL
+          cellId: 01991bc3-410d-7dd7-95b2-47f1c78c520a
+          cellLabel: Mega 3
+          config:
+            source: |-
+              select
+                  mega_2.*,
+                  spotify_years.release_year as release_year
+              from mega_2
+              left join spotify_years
+              on mega_2.spotify_id = spotify_years.track_id
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: mega_3
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: artist_s
+                  renameTo: null
+                  size: 163
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_3_plus_votes_from_1_voter
+                  renameTo: null
+                  size: 218
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 131
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 133
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_rank
+                  renameTo: null
+                  size: 114
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_id
+                  renameTo: null
+                  size: 198
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 269
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: title
+                  renameTo: null
+                  size: 241
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_voters
+                  renameTo: null
+                  size: 116
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: TEXT
+          cellId: 01991bc5-906e-7dd7-95b6-0a772a8c1a34
+          cellLabel: null
+          config:
+            richText:
+              - type: p
+                children:
+                  - text: ""
+              - type: h4
+                children:
+                  - text: "2) Retrieve a song's Spotify GENRES. "
+              - type: p
+                children:
+                  - text: "Use the "
+                  - url: https://spotipy.readthedocs.io/en/2.25.1/
+                    type: a
+                    children:
+                      - text: spotipy
+                  - text: " Python library again. "
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "If you haven't already, authenticate with Spotify by going to the "
+                          - url: https://developer.spotify.com/dashboard
+                            type: a
+                            children:
+                              - text: developer portal
+                          - text: " to get a client ID and client secret. "
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Add the secret to the Variables in this Hex project. "
+              - type: p
+                children:
+                  - text: "ℹ️ Spotify does not assign genres to individual tracks, but to artists. And sometimes the API will return no genres for an artist, even if they are well-known. This code references "
+                  - bold: true
+                    text: Last.fm
+                  - text: " or "
+                  - bold: true
+                    text: "MusicBrainz "
+                  - text: "as fallbacks if Spotify has no results, but there may still be gaps that might be better addressed with manual assignment. "
+        - cellType: CODE
+          cellId: 01991bc7-7709-7dd7-95b8-d97e315c2590
+          cellLabel: null
+          config:
+            source: |
+              #import pandas as pd
+              #import spotipy
+              #from spotipy.oauth2 import SpotifyClientCredentials
+
+              # -----------------------------
+              # Setup: authenticate with Spotify
+              # -----------------------------
+              # You need to register a Spotify app at https://developer.spotify.com/dashboard/
+              # Get your Client ID and Client Secret from https://developer.spotify.com/dashboard
+              client_id = "820b3036e5e5464b82b3d989f63e86c7"
+              client_secret = spotify_client_secret
+
+              # Use client credentials flow (no user login needed)
+              auth_manager = SpotifyClientCredentials(client_id=client_id, client_secret=client_secret)
+              sp = spotipy.Spotify(auth_manager=auth_manager)
+
+              # -----------------------------
+              # DataFrame with Spotify track IDs
+              # -----------------------------
+              spotify_genres = spotify_urls[["spotify_id"]].rename(columns={"spotify_id": "track_id"})
+
+
+              # -----------------------------
+              # Helper: fetch artists in safe batches
+              # -----------------------------
+              def get_artists_in_batches(artist_ids, batch_size=50):
+                  """
+                  Fetch artist objects from Spotify in safe batches.
+
+                  Why this is necessary:
+                  - The Spotify API endpoint `sp.artists()` only allows up to 50 artist IDs
+                    per request. Sending more will cause an error.
+                  - To avoid this, we split the artist list into chunks of <= 50 IDs,
+                    fetch each chunk separately, and combine the results.
+
+                  Parameters:
+                      artist_ids (list of str): Spotify artist IDs to fetch.
+                      batch_size (int): Maximum allowed IDs per request (default=50).
+
+                  Returns:
+                      list: A flat list of artist dictionaries returned by the API.
+                  """
+                  artists = []
+                  for i in range(0, len(artist_ids), batch_size):
+                      batch = artist_ids[i:i + batch_size]   # take up to 50 IDs
+                      response = sp.artists(batch)           # safe API request
+                      artists.extend(response["artists"])    # collect results
+                  return artists
+
+              # -----------------------------
+              # Step 1: Collect all unique artist IDs
+              # -----------------------------
+              all_artist_ids = set()
+              track_to_artists = {}
+
+              for track_id in spotify_genres["track_id"]:
+                  try:
+                      track = sp.track(track_id)
+                      artist_ids = [artist["id"] for artist in track["artists"]]
+                      track_to_artists[track_id] = artist_ids
+                      all_artist_ids.update(artist_ids)
+                  except Exception as e:
+                      print(f"Error fetching track {track_id}: {e}")
+                      track_to_artists[track_id] = []
+
+              # -----------------------------
+              # Step 2: Fetch all artist data in batches
+              # -----------------------------
+              all_artist_ids = list(all_artist_ids)
+              artist_objects = get_artists_in_batches(all_artist_ids)
+
+              # -----------------------------
+              # Step 3: Build a cache {artist_id: genres}
+              # -----------------------------
+              artist_genre_cache = {
+                  artist["id"]: artist.get("genres", []) for artist in artist_objects
+              }
+
+              # -----------------------------
+              # Step 4: Map genres back to each track
+              # -----------------------------
+              def get_track_genres(track_id):
+                  """Return unique genres for a given track (based on its artists)."""
+                  artist_ids = track_to_artists.get(track_id, [])
+                  genres = []
+                  for a_id in artist_ids:
+                      genres.extend(artist_genre_cache.get(a_id, []))
+                  return list(set(genres))  # remove duplicates
+
+              spotify_genres["genres"] = spotify_genres["track_id"].apply(get_track_genres)
+
+              # -----------------------------
+              # Result
+              # -----------------------------
+              print(spotify_genres)
+        - cellType: TEXT
+          cellId: 01991bcc-5817-7dd7-95c0-b139ab2e39e9
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: "Join the year up to our main dataframe, "
+                  - code: true
+                    text: mega_3
+                  - text: ". "
+        - cellType: SQL
+          cellId: 01991bcc-973e-7dd7-95c2-8cbee8334c4a
+          cellLabel: Mega 4
+          config:
+            source: |+
+              select
+                  mega_3.*,
+                  spotify_genres.genres as spotify_genres
+              from mega_3
+              left join spotify_genres
+              on mega_3.spotify_id = spotify_genres.track_id
+
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: mega_4
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: artist_s
+                  renameTo: null
+                  size: 163
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_3_plus_votes_from_1_voter
+                  renameTo: null
+                  size: 218
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 131
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 133
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_rank
+                  renameTo: null
+                  size: 114
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_id
+                  renameTo: null
+                  size: 198
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 269
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: title
+                  renameTo: null
+                  size: 241
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_voters
+                  renameTo: null
+                  size: 116
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+  - cellType: COLLAPSIBLE
+    cellId: 019ca102-3a01-7bb3-933b-428c206f464e # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: ✨ Final Output
+    config:
+      labelStyle: AUTO
+      cells:
+        - cellType: TEXT
+          cellId: 019ca126-cb9e-7bb3-9344-2410fc573df7
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: "This table can be exported to a new Google sheet. Be sure to do some light QA to confirm that the data is accurate. "
+        - cellType: TABLE_DISPLAY
+          cellId: 019ca10a-c7ae-7bb3-933e-5f87f8725a80
+          cellLabel: Final Table
+          config:
+            dataFrameVariableName: mega_4
+            resultVariable: table_result
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: artist_s
+                  renameTo: null
+                  size: 255
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_3_plus_votes_from_1_voter
+                  renameTo: null
+                  size: 218
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 131
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 133
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_rank
+                  renameTo: null
+                  size: 114
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_id
+                  renameTo: null
+                  size: 198
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 269
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: title
+                  renameTo: null
+                  size: 241
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_voters
+                  renameTo: null
+                  size: 116
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+appLayout:
+  visibleMetadataFields:
+    - NAME
+    - DESCRIPTION
+    - AUTHOR
+    - LAST_EDITED
+    - LAST_RUN
+    - CATEGORIES
+    - STATUS
+    - TABLE_OF_CONTENTS
+  fullWidth: false
+  tabs:
+    - name: What's Available Where
+      rows:
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0198e6a1-ba73-7ee1-ad59-1cda9d8a8f0b
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019916f8-6cd0-7aae-8512-f4d7685eca5b
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019916e7-da02-7aae-8500-d2378d4518ab
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991758-6cb6-7aae-8529-fcc2d0f2d2de
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991755-c3b6-7aae-8520-68b9a752c53d
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991760-ab2b-7aae-852f-73e907d72e16
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991760-ecdc-7aae-8531-6ddfbd6c00c2
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0199176e-bf0b-7aae-8539-34130792d384
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0199176e-f42d-7aae-853a-9c2aa2aa5c45
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991778-012d-7aae-8545-6d21d612fcd2
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0199177a-6196-7aae-8546-f5376829b0cc
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019ca0e0-8544-700e-8709-bd68301955fa
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0199178a-a0bf-7aae-8555-b1b565c53552
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0199178f-594c-7aae-8559-bdf5e2c93999
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991bcc-973e-7dd7-95c2-8cbee8334c4a
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019ca126-cb9e-7bb3-9344-2410fc573df7
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019ca10a-c7ae-7bb3-933e-5f87f8725a80
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+    - name: Import & Clean Up Data
+      rows:
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019915de-335a-7aae-84a7-b2948faf73ef
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0199163a-33e1-7aae-84b3-4cbe51d8c183
+                  sharedFilterId: null
+                  height: 600
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019916f6-6324-7aae-850c-745eefd58c95
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019917a2-dd5e-7998-8763-afd04742fb78
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 105
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0199164f-046b-7aae-84da-24f244aa26a9
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0199165e-76c0-7aae-84e1-1d4a4e8b0945
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: true
+                  type: CELL
+                  cellId: 0199165e-9d04-7aae-84e2-72dbc5cfc065
+                  sharedFilterId: null
+                  height: null
+                  showLabel: false
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0199165f-0ed1-7aae-84e3-0515035cb20f
+                  sharedFilterId: null
+                  height: null
+                  showLabel: false
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 0199163a-e538-7aae-84b4-8e7bf1533461
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+    - name: Spotify Plays
+      rows:
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019917cf-57f6-7ee3-be51-8b63741afca2
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019917d1-2c4a-7ee3-be5e-d3d8d6e7b6de
+                  sharedFilterId: null
+                  height: null
+                  showLabel: false
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019917e1-5b60-7dd7-94c7-2556c46aa4c6
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: true
+                  type: CELL
+                  cellId: 019917c0-31f1-7ee3-be15-987b893bc347
+                  sharedFilterId: null
+                  height: null
+                  showLabel: false
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019917e4-be62-7dd7-94dc-f1920931994d
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: true
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019917db-e26e-7ee3-be90-a1a556912793
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019917ef-90d9-7dd7-9526-68a4854ac751
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 019917ea-1bea-7dd7-9506-a23f77ce0fb5
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+    - name: Spotify Year & Genres
+      rows:
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991ba0-c76c-7dd7-9574-b3ff393a97a8
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991ba3-4aff-7dd7-957d-1a9aeaa7a3b2
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991ba4-2031-7dd7-9580-02be47180a3e
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991bc3-5429-7dd7-95b2-9134815c367d
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991bc3-410d-7dd7-95b2-47f1c78c520a
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991bc5-906e-7dd7-95b6-0a772a8c1a34
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991bc7-7709-7dd7-95b8-d97e315c2590
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 01991bcc-5817-7dd7-95c0-b139ab2e39e9
+                  sharedFilterId: null
+                  height: null
+                  showLabel: true
+                  explorable: null
+    - name: Tab 5
+      rows: []
+sharedFilters: []

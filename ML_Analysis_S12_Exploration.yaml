@@ -1,0 +1,3280 @@
+schemaVersion: 3
+meta:
+  sourceVersionId: 019d93ef-c303-7000-a6ee-ebbe1f08028b # DO NOT CHANGE - Hex uses this to match up project versions when reimporting the file
+  description: ""
+  projectId: 019d6ac4-c7ec-7000-94e6-51bb970124f9 # DO NOT CHANGE - Unique ID of the project from which this file was generated
+  title: 🪩 Music League Analysis - Season 12 Exploration
+  timezone: null
+  appTheme: SYS_PREF
+  codeLanguage: PYTHON
+  status: null
+  categories: []
+  castDecimalsDefault: true
+  hexType: PROJECT
+  allowExecutionReordering: true
+  prerunApp: false
+  autoRerunApp: true
+  cachePublishedAppState: true
+  logicQueryCacheTimeout: null
+  publishedQueryCacheTimeout: null
+  refreshStalePublishedApp: true
+projectAssets:
+  dataConnections: []
+  envVars: []
+  secrets: []
+sharedAssets:
+  secrets: []
+  vcsPackages: []
+  dataConnections:
+    - dataConnectionId: 42e709ae-0e41-4359-917d-b6f5b9f05b2c # inq-warehouse (bigquery)
+  externalFileIntegrations: []
+cells:
+  - cellType: COLLAPSIBLE
+    cellId: 019d6fec-b813-7666-af3b-7810e541da8e # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: Data Files
+    config:
+      labelStyle: AUTO
+      cells:
+        - cellType: TEXT
+          cellId: 019d739d-10cd-7666-af64-00f125dbd415
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: "Import csv files from Google Sheets. "
+        - cellType: CODE
+          cellId: 019d6ac6-128e-7cc1-bc6f-507479e34447
+          cellLabel: null
+          config:
+            source: votes_metadata = pd.read_csv("Music League Season 12 - ML Data Export - votes - metadata.csv")
+        - cellType: CODE
+          cellId: 019d6ace-0252-7cc1-bc9f-848c6494568d
+          cellLabel: null
+          config:
+            source: full_metadata = pd.read_csv("Music League Season 12 - KC UPDATED.csv")
+        - cellType: TEXT
+          cellId: 019d739d-3281-7666-af66-2f7170ab9bb6
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: Exclude submitters who did not participate in at least 6 rounds.
+        - cellType: SQL
+          cellId: 019d6f38-7357-7cc1-bdc2-ffa72a635e15
+          cellLabel: Full metadata df
+          config:
+            source: |-
+              select *
+              from full_metadata
+              where submitter_name_og not in ('Alyssa','agalloch88', 'Henry Savage','Benjamin Parker')
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: full_metadata_df
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: []
+              columnProperties:
+                - originalName: artist_s
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: department
+                  renameTo: null
+                  size: 115
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_rank
+                  renameTo: null
+                  size: 114
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_submission_order
+                  renameTo: null
+                  size: 186
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_id
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: spotify_uri
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name_og
+                  renameTo: null
+                  size: 159
+                  wrapText: null
+                  displayFormat: null
+                - originalName: title
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_voters
+                  renameTo: null
+                  size: 116
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: SQL
+          cellId: 019d73aa-20d9-7666-af74-df42959ce1dc
+          cellLabel: Votes metadata df
+          config:
+            source: |-
+              select *
+              from votes_metadata
+              where Submitter not in ('Alyssa','agalloch88', 'Henry Savage','Benjamin Parker')
+              and "Voter Name" not in ('Alyssa','agalloch88', 'Henry Savage','Benjamin Parker')
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: votes_metadata_df
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: Comment
+                  renameTo: null
+                  size: 118
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Created
+                  renameTo: null
+                  size: 162
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Points Assigned
+                  renameTo: null
+                  size: 137
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Round ID
+                  renameTo: null
+                  size: 253
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Round Name
+                  renameTo: null
+                  size: 121
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Spotify URI
+                  renameTo: null
+                  size: 267
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Voter ID
+                  renameTo: null
+                  size: 254
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Voter Name
+                  renameTo: null
+                  size: 115
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Voter Name Clean
+                  renameTo: null
+                  size: 149
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+  - cellType: COLLAPSIBLE
+    cellId: 019d6fea-3aa5-7666-af2a-be6c73ca3313 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: " ✨️ Which Voters share the same Submitters that they gave the most points to? "
+    config:
+      labelStyle: AUTO
+      cells:
+        - cellType: SQL
+          cellId: 019d6ac8-19c7-7000-9f13-07a7725b4bd1
+          cellLabel: Top Submitter per Voter
+          config:
+            source: |-
+              -- for each voter, find the submitter they gave the most total points to
+              select
+                  "Voter Name",
+                  "Submitter",
+                  sum("Points Assigned") as total_points
+              from votes_metadata_df
+              where "Voter Name" != "Submitter"  -- exclude self-votes if any
+              group by "Voter Name", "Submitter"
+              qualify
+                  row_number()
+                      over(partition by "Voter Name" order by sum("Points Assigned") desc)
+                  = 1
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: top_submitter_per_voter
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: total_points
+              defaultSortIndexColumn: null
+              defaultSortDirection: DESC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: Submitter
+                  renameTo: null
+                  size: 137
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Voter Name
+                  renameTo: null
+                  size: 137
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: SQL
+          cellId: 019d6ac8-427e-7339-ab74-9dc6b36fcf72
+          cellLabel: Voter Overlap on Favorite Submitter
+          config:
+            source: |
+              -- for each voter, show their favorite submitter and who else shares that same favorite
+              select
+                  a."Voter Name",
+                  a."Submitter" as "Favorite Submitter",
+                  a.total_points,
+                  STRING_AGG(
+                      b."Voter Name", ', ' order by b."Voter Name"
+                  ) as "Other Voters Who Also Favor This Submitter"
+              from top_submitter_per_voter as a
+              left join top_submitter_per_voter as b
+                  on
+                      a."Submitter" = b."Submitter"
+                      AND a."Voter Name" != b."Voter Name"
+              group by a."Voter Name", a."Submitter", a.total_points
+              order by a."Submitter", a."Voter Name"
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: voter_overlap
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: total_points
+              defaultSortIndexColumn: null
+              defaultSortDirection: DESC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: Favorite Submitter
+                  renameTo: null
+                  size: 151
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Other Voters Who Also Favor This Submitter
+                  renameTo: null
+                  size: 287
+                  wrapText: null
+                  displayFormat: null
+                - originalName: Voter Name
+                  renameTo: null
+                  size: 137
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+  - cellType: COLLAPSIBLE
+    cellId: 019d6fea-c7cb-7666-af2c-b2d85e9f6358 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: ✨️ Submitter Taste Categories
+    config:
+      labelStyle: AUTO
+      cells:
+        - cellType: SQL
+          cellId: 019d6ad0-e983-799a-b82b-a1cb69460b65
+          cellLabel: Submitter Taste Profiles
+          config:
+            source: |
+              select
+                  submitter_name,
+                  count(*) as total_submissions,
+                  -- genre mix
+                  round(avg(is_rock) * 100, 1) as pct_rock,
+                  round(avg(is_pop) * 100, 1) as pct_pop,
+                  round(avg(is_hip_hop) * 100, 1) as pct_hip_hop,
+                  round(avg(is_country) * 100, 1) as pct_country,
+                  round(avg(is_rap) * 100, 1) as pct_rap,
+                  round(avg(is_rb) * 100, 1) as pct_rb,
+                  -- era preference
+                  round(avg(release_year_int), 1) as avg_release_year,
+                  min(release_year_int) as earliest_release_year,
+                  max(release_year_int) as latest_release_year,
+                  round(stddev(release_year_int), 1) as release_year_spread,
+                  -- obscurity
+                  round(avg(cast(replace(stream_count, ',', '') as bigint)), 0) as avg_stream_count,
+                  round(median(cast(replace(stream_count, ',', '') as bigint)), 0) as median_stream_count,
+                  -- chart affinity
+                  round(
+                      sum(
+                          case
+                              when
+                                  peak_chart_position not in ('-', '')
+                                  and peak_chart_position is not null
+                                  then 1
+                              else 0
+                          end
+                      )
+                      * 100.0
+                      / count(*),
+                      1
+                  ) as pct_charted,
+                  -- top manual genres
+                  (
+                      select manual_detailed_genre from full_metadata_df as f2
+                      where
+                          f2.submitter_name = f.submitter_name
+                          and manual_detailed_genre is not null
+                          and manual_detailed_genre != ''
+                      group by manual_detailed_genre order by count(*) desc limit 1
+                  ) as top_genre,
+                  (
+                      select manual_detailed_genre from full_metadata_df as f2
+                      where
+                          f2.submitter_name = f.submitter_name
+                          and manual_detailed_genre is not null
+                          and manual_detailed_genre != ''
+                      group by manual_detailed_genre order by count(*) desc limit 1 offset 1
+                  ) as second_genre
+              from full_metadata_df as f
+              group by submitter_name
+              order by submitter_name
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: submitter_profiles
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: avg_release_year
+                  renameTo: null
+                  size: 147
+                  wrapText: null
+                  displayFormat: null
+                - originalName: avg_stream_count
+                  renameTo: null
+                  size: 152
+                  wrapText: null
+                  displayFormat: null
+                - originalName: earliest_release_year
+                  renameTo: null
+                  size: 168
+                  wrapText: null
+                  displayFormat: null
+                - originalName: latest_release_year
+                  renameTo: null
+                  size: 158
+                  wrapText: null
+                  displayFormat: null
+                - originalName: median_stream_count
+                  renameTo: null
+                  size: 173
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_charted
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_country
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_hip_hop
+                  renameTo: null
+                  size: 119
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_pop
+                  renameTo: null
+                  size: 97
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_rap
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_rb
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_rock
+                  renameTo: null
+                  size: 99
+                  wrapText: null
+                  displayFormat: null
+                - originalName: release_year_spread
+                  renameTo: null
+                  size: 163
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 141
+                  wrapText: null
+                  displayFormat: null
+                - originalName: top_genre
+                  renameTo: null
+                  size: 126
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_submissions
+                  renameTo: null
+                  size: 150
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: SQL
+          cellId: 019d6ade-0c48-7000-aebf-9bb07df8f6ca
+          cellLabel: Submitter Percentiles
+          config:
+            source: |
+              -- percentile rank each metric per submitter
+              select
+                  submitter_name,
+                  percent_rank() over (order by pct_rock) * 100 as pctl_rock,
+                  percent_rank() over (order by pct_pop) * 100 as pctl_pop,
+                  percent_rank() over (order by pct_hip_hop) * 100 as pctl_hip_hop,
+                  percent_rank() over (order by pct_country) * 100 as pctl_country,
+                  percent_rank() over (order by pct_rap) * 100 as pctl_rap,
+                  percent_rank() over (order by pct_rb) * 100 as pctl_rb,
+                  percent_rank() over (order by avg_release_year) * 100 as pctl_release_year,
+                  percent_rank() over (order by release_year_spread)
+                  * 100 as pctl_year_spread,
+                  percent_rank() over (order by median_stream_count) * 100 as pctl_streams,
+                  percent_rank() over (order by pct_charted) * 100 as pctl_charted
+              from submitter_profiles
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: submitter_pctl
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: pctl_charted
+                  renameTo: null
+                  size: 158
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pctl_country
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pctl_hip_hop
+                  renameTo: null
+                  size: 123
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pctl_pop
+                  renameTo: null
+                  size: 158
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pctl_rap
+                  renameTo: null
+                  size: 97
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pctl_rb
+                  renameTo: null
+                  size: 91
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pctl_release_year
+                  renameTo: null
+                  size: 158
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pctl_rock
+                  renameTo: null
+                  size: 158
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pctl_streams
+                  renameTo: null
+                  size: 158
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pctl_year_spread
+                  renameTo: null
+                  size: 158
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 141
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: CODE
+          cellId: 019d6ad3-1650-7000-9df7-cd2d5b02ae54
+          cellLabel: Submitter Taste Categories Heatmap
+          config:
+            source: |
+              import plotly.graph_objects as go
+              import numpy as np
+
+              cols = ['pct_rock', 'pct_pop', 'pct_hip_hop', 'pct_country', 'pct_rap', 'pct_rb',
+                      'avg_release_year', 'release_year_spread', 'median_stream_count', 'pct_charted']
+
+              labels = ['% Rock', '% Pop', '% Hip-Hop', '% Country', '% Rap', '% R&B',
+                        'Avg Release Year', 'Release Year Spread', 'Median Streams', '% Charted']
+
+              df = submitter_profiles.set_index('submitter_name')[cols].copy()
+              pctl = df.rank(pct=True).mul(100).round(0).fillna(0).astype(int)
+              pctl = pctl.sort_index()
+
+              fig = go.Figure(data=go.Heatmap(
+                  z=pctl.values,
+                  x=labels,
+                  y=pctl.index.tolist(),
+                  colorscale='Mint',
+                  zmid=50,
+                  text=pctl.values.astype(str),
+                  texttemplate='%{text}',
+                  textfont=dict(size=10),
+                  colorbar=dict(title='Percentile'),
+                  hovertemplate='<b>%{y}</b><br>%{x}: %{z:.2f}<extra></extra>'
+              ))
+
+              fig.update_layout(
+                  title=dict(text='Music Taste Fingerprints by Submitter', font=dict(size=18)),
+                  xaxis=dict(title='', side='top', tickangle=-30, tickfont=dict(size=11)),
+                  yaxis=dict(title='', autorange='reversed', dtick=1),
+                  height=max(500, len(pctl) * 28 + 160),
+                  width=750,
+                  margin=dict(l=140, r=40, t=100, b=30),
+                  font=dict(size=12)
+              )
+
+              fig.show()
+  - cellType: COLLAPSIBLE
+    cellId: 019d6feb-31fa-7666-af2e-a15ce35aab69 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: ✨️ Submitter Taste Match Pairs
+    config:
+      labelStyle: AUTO
+      cells:
+        - cellType: CODE
+          cellId: 019d6adc-b19d-7fff-aede-6047ffa2cfa7
+          cellLabel: Taste Match Pairs
+          config:
+            source: |-
+              profile_cols = ['pct_rock', 'pct_pop', 'pct_hip_hop', 'pct_country', 'pct_rap', 'pct_rb',
+                              'avg_release_year', 'release_year_spread', 'median_stream_count', 'pct_charted']
+
+              df = submitter_profiles.set_index('submitter_name')[profile_cols].copy()
+              pctl = df.rank(pct=True).mul(100).fillna(0)
+
+              prevalence = (df > 0).mean()
+              weights = prevalence.values
+              weighted_pctl = pctl.values * weights[None, :]
+
+              vals = weighted_pctl
+              n = len(vals)
+              dist_matrix = np.sqrt(((vals[:, None, :] - vals[None, :, :]) ** 2).sum(axis=2))
+
+              dist_df = pd.DataFrame(dist_matrix, index=pctl.index, columns=pctl.index)
+
+              np.fill_diagonal(dist_df.values, np.inf)
+              taste_matches = dist_df.idxmin(axis=1).rename('closest_match')
+              match_distances = dist_df.min(axis=1).rename('distance')
+
+              taste_match_df = pd.DataFrame({
+                  'submitter': taste_matches.index,
+                  'closest_match': taste_matches.values,
+                  'distance': match_distances.values.round(1)
+              }).sort_values('distance')
+              taste_match_df
+        - cellType: MARKDOWN
+          cellId: 019d73d1-927c-7666-b01f-7444ad935fe2
+          cellLabel: ORIGINAL Match Findings
+          config:
+            source: |
+              Taste Profile Findings
+              Methodology: Each submitter's music taste profile is built from 7 attributes of their submissions — % Rock, % Pop, % Hip-Hop, Avg Release Year, Release Year Spread, Median Stream Count, and % Charted. These are converted to percentile ranks (0–100) so all metrics are on a comparable scale, then Euclidean distance between percentile vectors determines taste similarity.
+              Closest Taste Matches
+              juliajrh ↔ bri (35.2) — the tightest mutual match in the league
+              Brian Waligorski ↔ todgillespie (36.7) — mutual pair; both lean rock-heavy, older releases, low streams
+              Henry Savage → todgillespie (39.4) — nearly as close as the Brian/Tod pair; these three form a "deep cuts" cluster (rock-heavy, vintage era, low chart affinity, low stream counts)
+              Paola ↔ Alexandra Williams (39.7) — mutual pair
+              Julia Duarte ↔ Juliana Okereke (45.8) — mutual pair
+              Nicole Henninger ↔ sabrinavourvoulias (53.6) — mutual pair
+
+              Most Unique Tastes
+              agalloch88 (closest match distance: 72.4) — the most distinctive profile in the league; no one comes close
+              Lena Han (68.3) — the only submitter with meaningful Hip-Hop representation, making her profile hard to match
+              Alyssa (60.5) — only 1 submission, so her profile is an outlier by default
+
+              Notes
+              "Mutual match" means both people are each other's #1 closest profile. One-directional matches (e.g., Henry → Tod) indicate someone whose taste twin has an even closer twin elsewhere.
+              Distance is Euclidean across 7 percentile-ranked dimensions. Lower = more similar. The theoretical max is ~265 (opposite corners of a 7D percentile space).
+        - cellType: TEXT
+          cellId: 019d73d1-2fee-7666-b01a-c4a1a79d5568
+          cellLabel: null
+          config:
+            richText:
+              - type: h2
+                children:
+                  - text: Updated Taste Match Findings
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: "Methodology:"
+                  - text: " Each submitter's taste profile is built from 10 attributes: % Rock, % Pop, % Hip-Hop, % Country, % Rap, % R&B, Avg Release Year, Release Year Spread, Median Stream Count, and % Charted. These are converted to percentile ranks (0–100), then "
+                  - bold: true
+                    text: weighted by prevalence
+                  - text: " (the share of submitters with a nonzero value in each dimension). This means widely-used dimensions like % Rock (weight ~1.0) contribute fully to the distance, while sparse ones like % Hip-Hop (2/20 nonzero, weight ~0.1) are dampened so they don't dominate. Euclidean distance between weighted percentile vectors determines taste similarity. "
+              - type: h3
+                children:
+                  - text: Closest Taste Matches
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Alexandra Williams ↔ Brianna Malloy
+                          - text: " (39.6) — the tightest mutual match. "
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: Balanced rock/pop (~36–54%), recent-leaning era (avg ~2000–2001), very high streams (345–473M median), and the two highest chart rates in the league (73–78%). The chart-friendly mainstream duo.
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Juliana Okereke ↔ Julia Duarte
+                          - text: " (42.8) — mutual pair. "
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: Both pop-dominant (57–64%), low rock (18–29%), modern era (avg ~2000), high streams (316–827M median), and strong chart rates (71–73%). The pop hitmaker twins.
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Scott Anton ↔ Jim Anton
+                          - text: " (47.2) — mutual pair. "
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: The Anton brothers match on moderate rock (40–55%), low pop (27–30%), low median streams (15–78M), and similar chart rates (40–46%). Mid-range era, mid-range everything — the quiet center of the league.
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Zeynep Ece ↔ Nicole Henninger
+                          - text: " (49.9) — mutual pair. "
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: Both rock-heavy (60–67%), moderate pop (40–44%), narrow era spread (12–14 years), and moderate streams. Zeynep is one of only two submitters with meaningful hip-hop representation (11%), alongside Lena Han.
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Brian Waligorski ↔ Tod Gillespie
+                          - text: " (55.4) — mutual pair. "
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: "The rock anchors: both heavily rock-skewed (64–78%), low pop (18–33%), oldest average eras (1987–1989), and the lowest median streams in the league (10–12M). Deep-cut, retro-rock kindred spirits — though the expanded genre dimensions loosened their distance from 42.1 (unweighted 6D) to 55.4, revealing more differentiation between them once country, rap, and R&B are factored in."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Ellen Dunkel ↔ Hawk Shannon
+                          - text: " (60.0) — mutual pair. "
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: Classic rock/pop balanced (70–73% rock, 46–50% pop), oldest eras (1980–1988), and strong chart affinity (70–91%). Ellen has the highest chart rate in the league at 91%.
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Joe Russell ↔ Sabrina Vourvoulias
+                          - text: " (70.4) — mutual pair. "
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - text: Both lean rock (46–50%) with low pop (18–30%), newer average eras (2004), and low-to-moderate streams. Genre adventurers who go off the beaten path.
+              - type: h3
+                children:
+                  - text: One-Way Matches
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Paola Pérez → Alexandra Williams
+                          - text: " (49.0) — Paola's pop-heavy profile (64% pop) points to Alexandra, but Alexandra pairs with Brianna."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Elizabeth Flynn → Jim Anton
+                          - text: " (53.7) — Elizabeth's rock-heavy profile (64% rock) gravitates toward Jim, but Jim's mutual match is his brother Scott."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Julie Zeglen → Juliana Okereke
+                          - text: " (57.8) — Julie's balanced 50/50 rock-pop split lands her near Juliana, who mutually matches with Julia Duarte."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Julia Haslanger → Juliana Okereke
+                          - text: " (61.9) — shifted from Brianna Malloy in the prior model. The additional genre dimensions pushed her closer to Juliana's pop-leaning, high-chart profile."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Lena Han → Julia Haslanger
+                          - text: " (66.6) — shifted from Scott Anton. With hip-hop dampened by prevalence weighting, Lena's profile now aligns more with Julia H.'s moderate, mid-stream profile than Scott's low-stream one."
+              - type: h3
+                children:
+                  - text: Most Unique Taste
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Katy Fry
+                          - text: " (72.5 to nearest match, Paola Pérez) — the most distinctive profile in the league. High in both rock (55%) "
+                          - text: and
+                            italic: true
+                          - text: " pop (64%) with high streams (380M median), she occupies a space no one else quite shares. Distance increased from 69.0 → 72.5 with the expanded model."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Joe Russell & Sabrina Vourvoulias
+                          - text: " (70.4) — while they match each other, their mutual distance is among the highest, indicating they're both outliers who happen to be the least-far-apart outliers."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Lena Han
+                          - text: " (66.6) — the league's only hip-hop submitter (9.1%). Even with hip-hop dampened by prevalence weighting, her profile remains hard to match."
+              - type: h3
+                children:
+                  - text: Notes
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: 7 of 20 submitters form mutual pairs — unchanged from the prior 6D model, confirming these pairings are robust across different dimension sets and weighting schemes.
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Distance is prevalence-weighted Euclidean across 10 percentile-ranked dimensions. Lower = more similar. Sparse genre dimensions (hip-hop, country, rap, R&B) are scaled by their prevalence rate so they contribute proportionally without dominating.
+        - cellType: CODE
+          cellId: 019d6ae6-7a51-7000-b3f0-174d22cb9001
+          cellLabel: Music Taste Match Network Graph
+          config:
+            source: |
+              
+              import plotly.graph_objects as go
+              import numpy as np
+
+              df = taste_match_df.copy()
+
+              nodes = list(set(df['submitter'].tolist() + df['closest_match'].tolist()))
+              node_idx = {n: i for i, n in enumerate(nodes)}
+              n = len(nodes)
+
+              edges = []
+              edge_set = set()
+              for _, row in df.iterrows():
+                  a, b, d = row['submitter'], row['closest_match'], row['distance']
+                  edges.append((a, b, d))
+                  edge_set.add((a, b))
+
+              mutual = set()
+              for a, b, d in edges:
+                  if (b, a) in edge_set:
+                      mutual.add((min(a, b), max(a, b)))
+
+              # --- Cluster-based layout: find connected components, layout each, then space them apart ---
+              np.random.seed(42)
+
+              # Build undirected adjacency for connected components
+              adj_list = {i: set() for i in range(n)}
+              for a, b, d in edges:
+                  i, j = node_idx[a], node_idx[b]
+                  adj_list[i].add(j)
+                  adj_list[j].add(i)
+
+              # BFS to find connected components
+              visited = set()
+              clusters = []
+              for start in range(n):
+                  if start in visited:
+                      continue
+                  component = []
+                  queue = [start]
+                  while queue:
+                      node = queue.pop(0)
+                      if node in visited:
+                          continue
+                      visited.add(node)
+                      component.append(node)
+                      for neighbor in adj_list[node]:
+                          if neighbor not in visited:
+                              queue.append(neighbor)
+                  clusters.append(component)
+
+              # Sort clusters by size descending for better placement
+              clusters.sort(key=len, reverse=True)
+
+              # Layout each cluster internally using force-directed
+              def layout_cluster(member_idxs, cluster_edges):
+                  cn = len(member_idxs)
+                  if cn == 1:
+                      return np.array([[0.0, 0.0]])
+                  local_idx = {g: i for i, g in enumerate(member_idxs)}
+                  angles = np.linspace(0, 2 * np.pi, cn, endpoint=False)
+                  cpos = np.column_stack([np.cos(angles), np.sin(angles)]) * (0.5 + cn * 0.15)
+                  for iteration in range(400):
+                      forces = np.zeros((cn, 2))
+                      for i in range(cn):
+                          for j in range(i + 1, cn):
+                              diff = cpos[i] - cpos[j]
+                              dist = max(np.linalg.norm(diff), 0.01)
+                              rep = diff / dist * (0.5 / (dist ** 2))
+                              forces[i] += rep
+                              forces[j] -= rep
+                      for a, b, d in cluster_edges:
+                          li, lj = local_idx[node_idx[a]], local_idx[node_idx[b]]
+                          diff = cpos[lj] - cpos[li]
+                          dist = max(np.linalg.norm(diff), 0.01)
+                          ideal = 0.8 + (d / 80) * 0.6
+                          f = (dist - ideal) * 0.05
+                          forces[li] += diff / dist * f
+                          forces[lj] -= diff / dist * f
+                      center = cpos.mean(axis=0)
+                      forces -= (cpos - center) * 0.01
+                      step = max(0.1 * (1 - iteration / 400), 0.003)
+                      cpos += forces * step
+                  cpos -= cpos.mean(axis=0)
+                  return cpos
+
+              # Get edges belonging to each cluster
+              cluster_sets = [set(c) for c in clusters]
+              pos = np.zeros((n, 2))
+
+              # Compute internal layouts
+              cluster_positions = []
+              cluster_radii = []
+              for ci, members in enumerate(clusters):
+                  member_set = cluster_sets[ci]
+                  c_edges = [(a, b, d) for a, b, d in edges if node_idx[a] in member_set]
+                  cpos = layout_cluster(members, c_edges)
+                  if len(members) > 1:
+                      radius = np.max(np.linalg.norm(cpos - cpos.mean(axis=0), axis=1)) + 1.5
+                  else:
+                      radius = 1.0
+                  cluster_positions.append(cpos)
+                  cluster_radii.append(radius)
+
+              # Place clusters on a circle with enough spacing
+              n_clusters = len(clusters)
+              if n_clusters == 1:
+                  cluster_centers = [np.array([0.0, 0.0])]
+              else:
+                  total_radius = sum(cluster_radii) * 1.2
+                  ring_radius = max(total_radius / np.pi, max(cluster_radii) * 2.5)
+                  cluster_angles = np.linspace(0, 2 * np.pi, n_clusters, endpoint=False)
+                  cluster_centers = [ring_radius * np.array([np.cos(a), np.sin(a)]) for a in cluster_angles]
+
+                  # Iteratively push apart any overlapping clusters
+                  for _ in range(100):
+                      moved = False
+                      for i in range(n_clusters):
+                          for j in range(i + 1, n_clusters):
+                              diff = cluster_centers[i] - cluster_centers[j]
+                              dist = np.linalg.norm(diff)
+                              min_dist = cluster_radii[i] + cluster_radii[j] + 1.5
+                              if dist < min_dist and dist > 0.01:
+                                  push = (diff / dist) * (min_dist - dist) * 0.55
+                                  cluster_centers[i] += push
+                                  cluster_centers[j] -= push
+                                  moved = True
+                      if not moved:
+                          break
+
+              # Assign final positions
+              for ci, members in enumerate(clusters):
+                  cpos = cluster_positions[ci]
+                  center = cluster_centers[ci]
+                  for li, gi in enumerate(members):
+                      pos[gi] = cpos[li] + center
+
+              # Build edge index list for crossing detection
+              edge_idx_pairs = [(node_idx[a], node_idx[b]) for a, b, d in edges]
+
+              def segments_intersect(p1, p2, p3, p4):
+                  d1 = p2 - p1
+                  d2 = p4 - p3
+                  cross = d1[0] * d2[1] - d1[1] * d2[0]
+                  if abs(cross) < 1e-10:
+                      return False
+                  t = ((p3[0] - p1[0]) * d2[1] - (p3[1] - p1[1]) * d2[0]) / cross
+                  u = ((p3[0] - p1[0]) * d1[1] - (p3[1] - p1[1]) * d1[0]) / cross
+                  return 0.05 < t < 0.95 and 0.05 < u < 0.95
+
+              # Post-process: rotate leaf nodes to eliminate any remaining crossings
+              def count_crossings_for_node(ni, candidate_pos):
+                  crossings = 0
+                  my_edges = [(ei, e) for ei, e in enumerate(edge_idx_pairs) if ni in e]
+                  other_edges = [(ei, e) for ei, e in enumerate(edge_idx_pairs) if ni not in e]
+                  for _, (ia, ib) in my_edges:
+                      pa = candidate_pos if ia == ni else pos[ia]
+                      pb = candidate_pos if ib == ni else pos[ib]
+                      for _, (ic, id_) in other_edges:
+                          if len({ia, ib, ic, id_}) < 4:
+                              continue
+                          if segments_intersect(pa, pb, pos[ic], pos[id_]):
+                              crossings += 1
+                  return crossings
+
+              leaf_edges = {}
+              for a, b, d in edges:
+                  i = node_idx[a]
+                  j = node_idx[b]
+                  out_count = sum(1 for aa, _, _ in edges if node_idx[aa] == i)
+                  in_count = sum(1 for _, bb, _ in edges if node_idx[bb] == i)
+                  if out_count == 1 and in_count == 0:
+                      leaf_edges[i] = j
+
+              for leaf_i, target_j in leaf_edges.items():
+                  current_crossings = count_crossings_for_node(leaf_i, pos[leaf_i])
+                  if current_crossings == 0:
+                      continue
+                  diff = pos[leaf_i] - pos[target_j]
+                  radius = np.linalg.norm(diff)
+                  if radius < 0.01:
+                      continue
+                  current_angle = np.arctan2(diff[1], diff[0])
+                  best_pos = pos[leaf_i].copy()
+                  best_crossings = current_crossings
+                  for angle_offset in np.linspace(-np.pi, np.pi, 72, endpoint=False):
+                      candidate_angle = current_angle + angle_offset
+                      candidate = pos[target_j] + radius * np.array([np.cos(candidate_angle), np.sin(candidate_angle)])
+                      too_close = any(np.linalg.norm(candidate - pos[k]) < 0.8 for k in range(n) if k != leaf_i)
+                      if too_close:
+                          continue
+                      cx = count_crossings_for_node(leaf_i, candidate)
+                      if cx < best_crossings:
+                          best_crossings = cx
+                          best_pos = candidate
+                          if cx == 0:
+                              break
+                  pos[leaf_i] = best_pos
+
+              in_degree = {node: 0 for node in nodes}
+              for _, row in df.iterrows():
+                  in_degree[row['closest_match']] += 1
+
+              max_in = max(in_degree.values()) if max(in_degree.values()) > 0 else 1
+              node_sizes = {nd: 20 + 20 * (in_degree[nd] / max_in) for nd in nodes}
+
+              d_min, d_max = df['distance'].min(), df['distance'].max()
+
+              def edge_width(d):
+                  return 1.2 + 4.5 * (1 - (d - d_min) / (d_max - d_min))
+
+              plot_w, plot_h = 950, 720
+              margin_lr, margin_tb = 20, 90
+              data_x_range = pos[:, 0].max() - pos[:, 0].min()
+              data_y_range = pos[:, 1].max() - pos[:, 1].min()
+              px_per_unit_x = (plot_w - margin_lr) / max(data_x_range, 0.01)
+              px_per_unit_y = (plot_h - margin_tb) / max(data_y_range, 0.01)
+              px_per_unit = min(px_per_unit_x, px_per_unit_y)
+
+              def node_radius_data(nd):
+                  return (node_sizes[nd] / 2 + 2) / px_per_unit
+
+              edge_midpoints = []
+              edge_dirs = []
+              for a, b, d in edges:
+                  i, j = node_idx[a], node_idx[b]
+                  mx, my = (pos[i][0] + pos[j][0]) / 2, (pos[i][1] + pos[j][1]) / 2
+                  dx, dy = pos[j][0] - pos[i][0], pos[j][1] - pos[i][1]
+                  ln = np.sqrt(dx**2 + dy**2)
+                  edge_midpoints.append((mx, my))
+                  edge_dirs.append((dx / ln if ln > 0 else 0, dy / ln if ln > 0 else 0))
+
+              edge_offsets = [0.0] * len(edges)
+              for ei in range(len(edges)):
+                  for ej in range(ei + 1, len(edges)):
+                      a1, b1, _ = edges[ei]
+                      a2, b2, _ = edges[ej]
+                      pair1 = (min(a1, b1), max(a1, b1))
+                      pair2 = (min(a2, b2), max(a2, b2))
+                      if pair1 == pair2:
+                          continue
+                      mx1, my1 = edge_midpoints[ei]
+                      mx2, my2 = edge_midpoints[ej]
+                      mid_dist = np.sqrt((mx1 - mx2)**2 + (my1 - my2)**2)
+                      dx1, dy1 = edge_dirs[ei]
+                      dx2, dy2 = edge_dirs[ej]
+                      parallel = abs(dx1 * dx2 + dy1 * dy2)
+                      if mid_dist < 1.5 and parallel > 0.7:
+                          offset_amount = 0.15
+                          edge_offsets[ei] += offset_amount
+                          edge_offsets[ej] -= offset_amount
+
+              fig = go.Figure()
+
+              for idx, (a, b, d) in enumerate(edges):
+                  pair = (min(a, b), max(a, b))
+                  is_mut = pair in mutual
+                  i, j = node_idx[a], node_idx[b]
+                  x0, y0 = pos[i]
+                  x1, y1 = pos[j]
+
+                  norm = (d - d_min) / (d_max - d_min)
+                  if is_mut:
+                      opacity = 0.9 - 0.25 * norm
+                      color = f"rgba(21,101,192,{opacity})"
+                  else:
+                      gray = int(160 + 60 * norm)
+                      opacity = 0.65 - 0.15 * norm
+                      color = f"rgba({gray},{gray},{gray},{opacity})"
+
+                  dx, dy = x1 - x0, y1 - y0
+                  seg_len = np.sqrt(dx**2 + dy**2)
+
+                  if is_mut and seg_len > 0:
+                      perp_x, perp_y = -dy / seg_len * 0.06, dx / seg_len * 0.06
+                      x0 += perp_x; y0 += perp_y
+                      x1 += perp_x; y1 += perp_y
+                  elif edge_offsets[idx] != 0 and seg_len > 0:
+                      perp_x = -dy / seg_len * edge_offsets[idx]
+                      perp_y = dx / seg_len * edge_offsets[idx]
+                      x0 += perp_x; y0 += perp_y
+                      x1 += perp_x; y1 += perp_y
+
+                  r_src = node_radius_data(a)
+                  r_tgt = node_radius_data(b)
+                  dx2, dy2 = x1 - x0, y1 - y0
+                  seg_len2 = np.sqrt(dx2**2 + dy2**2)
+                  if seg_len2 > (r_src + r_tgt):
+                      x0 += dx2 / seg_len2 * r_src
+                      y0 += dy2 / seg_len2 * r_src
+                      x1 -= dx2 / seg_len2 * r_tgt
+                      y1 -= dy2 / seg_len2 * r_tgt
+
+                  arrow_x = x0 + 0.85 * (x1 - x0)
+                  arrow_y = y0 + 0.85 * (y1 - y0)
+
+                  w = edge_width(d)
+
+                  fig.add_trace(go.Scatter(
+                      x=[x0, x1], y=[y0, y1],
+                      mode='lines',
+                      line=dict(width=w, color=color),
+                      hoverinfo='text',
+                      text=f"{'⟷ MUTUAL' if is_mut else '→'} {a} → {b}<br>Distance: {d:.1f}",
+                      showlegend=False
+                  ))
+
+                  fig.add_annotation(
+                      x=x1, y=y1, ax=arrow_x, ay=arrow_y,
+                      xref='x', yref='y', axref='x', ayref='y',
+                      showarrow=True, arrowhead=2, arrowsize=0.8, arrowwidth=max(w * 0.5, 1),
+                      arrowcolor=color, opacity=0.85
+                  )
+
+              node_x = [pos[node_idx[nd]][0] for nd in nodes]
+              node_y = [pos[node_idx[nd]][1] for nd in nodes]
+              node_sizes_list = [node_sizes[nd] for nd in nodes]
+              node_colors = []
+              for nd in nodes:
+                  is_in_mutual = any(nd in (a, b) for a, b in mutual)
+                  if is_in_mutual:
+                      node_colors.append('#1565C0')
+                  elif in_degree[nd] >= 2:
+                      node_colors.append('#E65100')
+                  else:
+                      node_colors.append('#757575')
+
+              hover_text = []
+              for nd in nodes:
+                  matches_to = df[df['submitter'] == nd]['closest_match'].tolist()
+                  matched_by = df[df['closest_match'] == nd]['submitter'].tolist()
+                  is_in_mutual = any(nd in (a, b) for a, b in mutual)
+                  label = f"<b>{nd}</b><br>Points to: {', '.join(matches_to) if matches_to else 'N/A'}"
+                  label += f"<br>Matched by: {', '.join(matched_by) if matched_by else 'nobody'} ({in_degree[nd]})"
+                  if is_in_mutual:
+                      label += "<br>🔗 Mutual pair"
+                  hover_text.append(label)
+
+              short_names = []
+              for nd in nodes:
+                  if len(nd) > 14:
+                      parts = nd.split(' ')
+                      short_names.append(parts[0][:10] if len(parts) == 1 else parts[0])
+                  else:
+                      short_names.append(nd)
+
+              fig.add_trace(go.Scatter(
+                  x=node_x, y=node_y,
+                  mode='markers+text',
+                  marker=dict(size=node_sizes_list, color=node_colors, line=dict(width=1.8, color='white')),
+                  text=short_names,
+                  textposition='top center',
+                  textfont=dict(size=9, color='#222'),
+                  hoverinfo='text',
+                  hovertext=hover_text,
+                  showlegend=False
+              ))
+
+              for style, label in [('mutual', '⟷ Mutual match (blue)'), ('directed', '→ One-way match (gray)'), ('hub', '● Taste hub (2+ incoming)')]:
+                  color = '#1565C0' if style == 'mutual' else ('#E65100' if style == 'hub' else '#AAAAAA')
+                  if style == 'hub':
+                      fig.add_trace(go.Scatter(x=[None], y=[None], mode='markers',
+                          marker=dict(size=10, color=color), name=label))
+                  else:
+                      fig.add_trace(go.Scatter(x=[None], y=[None], mode='lines',
+                          line=dict(width=4 if style == 'mutual' else 1.5, color=color), name=label))
+
+              fig.update_layout(
+                  title=dict(
+                      text="Music Taste Match Network<br><sup>Thicker/darker edges = closer taste match · Blue = mutual pairs · Node size = # of incoming matches</sup>",
+                      font=dict(size=15)),
+                  showlegend=True,
+                  legend=dict(x=0.005, y=0.01, bgcolor='rgba(255,255,255,0.9)', font=dict(size=11),
+                              bordercolor='#ddd', borderwidth=1),
+                  xaxis=dict(showgrid=False, zeroline=False, showticklabels=False, visible=False),
+                  yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, visible=False,
+                             scaleanchor='x', scaleratio=1),
+                  plot_bgcolor='white',
+                  width=950, height=720,
+                  margin=dict(l=10, r=10, t=80, b=10),
+                  hoverlabel=dict(font_size=12, bgcolor='white')
+              )
+
+              fig
+        - cellType: MARKDOWN
+          cellId: 019d73ea-358f-7666-b081-be7d9da868a6
+          cellLabel: ORIGINAL Network Cluster Descriptions
+          config:
+            source: |+
+              Network Cluster Descriptions
+              Six network clusters and their defining traits, based on the submitter taste profiles:
+              1. "The Vinyl Diggers" — todgillespie, Brian Waligorski, Jim Anton, AllWorkAndLowPay, Elizabeth Flynn, Henry Savage
+              Oldest average releases (~1990), lowest median streams (10-106M), lowest chart rates (0-55%). Heavy rock lean (up to 67%), spanning genres like Alt Rock, New Wave, Glam Rock. This is the deep-cut, retro-rock crew.
+
+              2. "The Pop Maximalists" — Juliana Okereke, Julia Duarte, Julie Zeglen, Alyssa, Benjamin Parker
+              Highest pop pct (57-100%), highest median streams (125-826M), strong chart affinity (40-100%). Pop percentage ranges widely (36-100%) — Julia Duarte leans Dance-Pop by genre despite a moderate pop flag. Genres: Dance-Pop, Teen Pop, Latin Pop, Pop Rap. The mainstream hitmakers.
+
+              3. "The Genre Blenders" — juliajrh, bri, katyvfry, Joe Russell
+              Eclectic tastes, though not uniformly balanced: katyvfry skews heavily pop (63.6%) while the other three split more evenly across rock/pop (~25-33% each). Very high streams (247-473M median), eclectic genres spanning Alt Rock, Disco, Dance-Pop, French House, Piano Rock. The broadest taste range of any cluster.
+
+              4. "The Dance Floor" — Paola, Alexandra Williams, Lena Han
+              Pop/dance-leaning (Dance-Pop, Hi-NRG, Disco, Emo-Pop, Yacht Rock), moderate-high streams, wide era range. The only cluster with hip-hop representation (Lena Han at 9.1%).
+
+              5. "The Alt Explorers" — Nicole Henninger, sabrinavourvoulias, agalloch88
+              Nicole and sabrinavourvoulias share an Alt Rock backbone, but agalloch88 is the wild card with 0% rock and 0% pop, submitting Reggaetón and Post-Hardcore. Mid-range streams (71-197M median), moderate chart rates (span 0-50%; agalloch88 has zero charted tracks). The most genre-adventurous and unpredictable cluster.
+
+              6. "The Classic Hitmakers" — Hawk Shannon, Ellen Dunkel, Zeynep Ece
+              Oldest average era (~1988), anchored by Ellen Dunkel's picks reaching back to the 1950. Highest collective chart rate (Ellen at 91%), rock/pop balanced (27-44% each). Folk Pop, Soft Rock, Boogie Rock, Country Pop. Classic FM radio energy.
+
+        - cellType: TEXT
+          cellId: 019d73d9-0eec-7666-b033-92cd2fa6abff
+          cellLabel: null
+          config:
+            richText:
+              - type: h2
+                children:
+                  - text: Updated Network Cluster Descriptions
+              - type: h4
+                children:
+                  - text: "Six network clusters and their defining traits, based on the prevalence-weighted 10D submitter taste profiles:"
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: 1. "The Chart-Friendly Mainstream"
+                  - text: " — Alexandra Williams, Brianna Malloy, Paola Pérez, Katy Fry"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Highest median streams of any cluster (241M–473M), pop-leaning (45–64%), with the most country/rap crossover in the league. Brianna and Alexandra form the tightest mutual pair overall (39.6). The crowd-pleasing, high-streaming center of the league.
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: 2. "The Pop-Soul Network"
+                  - text: " — Juliana Okereke, Julia Duarte, Julie Zeglen, Julia Haslanger, Lena Han"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: The largest cluster and the R&B heartbeat of the league — every member has 14–36% R&B. Julianna is the hub. Lena Han adds the league's only hip-hop/rap crossover. Genres span contemporary R&B, dance-pop, disco, pop soul, and reggaetón.
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: 3. "The Rock Foundation"
+                  - text: " — Brian Waligorski, Tod Gillespie, Jim Anton, Scott Anton, Elizabeth Flynn"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Rock-dominant (40–78%), oldest average releases (1987–1997), and the lowest median streams in the league (10M–78M). Tod is the linchpin connecting Brian, a satellite, to the group. The deep-cut, retro-rock backbone with the lowest chart rates (27–55%).
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: 4. "The Rock-Hip-Hop Bridge"
+                  - text: " — Nicole Henninger, Zeynep Ece"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Mutual pair (49.9). Both rock-heavy (60–67%) with the narrowest era spreads (12–14 years), but what separates them from the Rock Foundation is their hip-hop, rap, and R&B crossover (10–11% each). A compact pair bridging rock and urban genres.
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: 5. "The Classic Hitmakers"
+                  - text: " — Ellen Dunkel, Hawk Shannon"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Mutual pair (60.0). Oldest average eras (1980–1988) and the highest chart rates in the league — Ellen at 91% is the maximum. Rock/pop balanced (70–73% rock), they submitted classic FM radio energy.
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: 6. "The Genre Adventurers"
+                  - text: " — Joe Russell, Sabrina Vourvoulias"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Mutual pair with the highest mutual distance (70.4) — both are outliers whose only commonality is that nobody else matches them. Newest average eras (2004); Sabrina mixes folk, country, and R&B while Joe leans electronic. The most eclectic pair in the league.
+              - type: h3
+                children:
+                  - text: Changes from the prior (6D unweighted) model
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Cluster 1
+                          - text: ' absorbed Katy Fry (previously in "Genre Blenders") — the expanded dimensions revealed her country/R&B crossover aligns with Alexandra and Brianna more than with the eclectic group.'
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Cluster 2
+                          - text: " grew from 3 to 5 members — Lena Han and Julia Haslanger joined the pop-soul orbit once R&B became a weighted dimension, connecting them through shared R&B affinity rather than isolating them."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Cluster 3
+                          - text: " lost Elizabeth Flynn's central role — she's now a one-way connector to the Anton brothers rather than a core member, and Henry Savage was excluded for low sample size."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Cluster 4
+                          - text: ' is new — Nicole and Zeynep were previously split across "Alt Explorers" and "Classic Hitmakers," but the hip-hop/rap/R&B dimensions now unite them as a distinct pair.'
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: The excluded submitters (Alyssa, agalloch88, Henry Savage, Benjamin Parker) previously occupied spots in "Pop Maximalists" and "Alt Explorers," tightening both clusters.
+  - cellType: COLLAPSIBLE
+    cellId: 019d6ffc-036e-7000-9838-e37a9b2807e6 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: ✨️ Voter Taste Match Pairs
+    config:
+      labelStyle: AUTO
+      cells:
+        - cellType: TEXT
+          cellId: 019d7001-f921-7666-af41-f1c699a88998
+          cellLabel: null
+          config:
+            richText:
+              - type: paragraph
+                children:
+                  - text: Query explanation
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "The "
+                          - code: true
+                            text: inner join
+                          - text: " connects each individual vote row in "
+                          - code: true
+                            text: votes_metadata
+                          - text: " to the song's metadata in "
+                          - code: true
+                            text: full_metadata
+                          - text: ", matching on both the Spotify URI and round number. "
+                      - type: ul
+                        children:
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - code: true
+                                    text: votes_metadata
+                                  - text: " has who voted, how many points they gave, and which track they voted for — but no song characteristics (genre, release year, streams, etc.)"
+                          - type: li
+                            children:
+                              - type: lic
+                                children:
+                                  - code: true
+                                    text: full_metadata
+                                  - text: " has all the song characteristics but no voting information"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Using "
+                          - code: true
+                            text: inner join
+                          - text: " (vs. "
+                          - code: true
+                            text: left join
+                          - text: ") means we only keep votes where a matching song exists in both tables. If a vote referenced a track that somehow wasn't in "
+                          - code: true
+                            text: full_metadata
+                          - text: ", it would be silently dropped. In this dataset that's fine — every voted-on track should have metadata — but it's worth noting if we ever see voter counts that seem low."
+        - cellType: SQL
+          cellId: 019d6ffc-7cb3-7000-9bb6-9e3c41d3c7e4
+          cellLabel: Voter Taste Profiles
+          config:
+            source: |-
+              select
+                  v."Voter Name Clean" as voter_name,
+                  count(*) as total_votes,
+                  round(
+                      sum(v."Points Assigned" * f.is_rock) * 100.0 / sum(v."Points Assigned"),
+                      1
+                  ) as pct_rock,
+                  round(
+                      sum(v."Points Assigned" * f.is_pop) * 100.0 / sum(v."Points Assigned"),
+                      1
+                  ) as pct_pop,
+                  round(
+                      sum(v."Points Assigned" * f.is_hip_hop)
+                      * 100.0
+                      / sum(v."Points Assigned"),
+                      1
+                  ) as pct_hip_hop,
+                  round(
+                      sum(v."Points Assigned" * f.is_country) * 100.0 / sum(v."Points Assigned"),
+                      1
+                  ) as pct_country,
+                  round(
+                      sum(v."Points Assigned" * f.is_rap) * 100.0 / sum(v."Points Assigned"),
+                      1
+                  ) as pct_rap,
+                  round(
+                      sum(v."Points Assigned" * f.is_rb)
+                      * 100.0
+                      / sum(v."Points Assigned"),
+                      1
+                  ) as pct_rb,
+                  round(
+                      sum(v."Points Assigned" * f.release_year_int)
+                      * 1.0
+                      / sum(v."Points Assigned"),
+                      1
+                  ) as avg_release_year,
+                  round(stddev(f.release_year_int), 1) as release_year_spread,
+                  round(median(cast(replace(f.stream_count, ',', '') as bigint)), 0) as median_stream_count,
+                  round(
+                      sum(
+                          case
+                              when
+                                  f.peak_chart_position not in ('-', '')
+                                  and f.peak_chart_position is not null
+                                  then v."Points Assigned"
+                              else 0
+                          end
+                      )
+                      * 100.0
+                      / sum(v."Points Assigned"), 1
+                  ) as pct_charted,
+                  (
+                      select f2.manual_detailed_genre
+                      from votes_metadata_df as v2
+                      inner join
+                          full_metadata_df as f2
+                          on
+                              v2."Spotify URI" = f2.spotify_uri
+                              and v2."Round #" = f2.round_number
+                      where
+                          v2."Voter Name Clean" = v."Voter Name Clean"
+                          and f2.manual_detailed_genre is not null
+                          and f2.manual_detailed_genre != ''
+                          and f2.manual_detailed_genre != 'None'
+                      group by f2.manual_detailed_genre
+                      order by sum(v2."Points Assigned") desc
+                      limit 1
+                  ) as top_genre,
+                  (
+                      select f2.manual_detailed_genre
+                      from votes_metadata_df as v2
+                      inner join
+                          full_metadata_df as f2
+                          on
+                              v2."Spotify URI" = f2.spotify_uri
+                              and v2."Round #" = f2.round_number
+                      where
+                          v2."Voter Name Clean" = v."Voter Name Clean"
+                          and f2.manual_detailed_genre is not null
+                          and f2.manual_detailed_genre != ''
+                          and f2.manual_detailed_genre != 'None'
+                      group by f2.manual_detailed_genre
+                      order by sum(v2."Points Assigned") desc
+                      limit 1 offset 1
+                  ) as second_genre
+              from votes_metadata_df as v
+              inner join
+                  full_metadata_df as f
+                  on v."Spotify URI" = f.spotify_uri and v."Round #" = f.round_number
+              group by v."Voter Name Clean"
+              order by v."Voter Name Clean"
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: voter_profiles
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: avg_release_year
+                  renameTo: null
+                  size: 147
+                  wrapText: null
+                  displayFormat: null
+                - originalName: median_stream_count
+                  renameTo: null
+                  size: 173
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_charted
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_country
+                  renameTo: null
+                  size: 116
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_hip_hop
+                  renameTo: null
+                  size: 119
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_pop
+                  renameTo: null
+                  size: 97
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_rap
+                  renameTo: null
+                  size: 94
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_rb
+                  renameTo: null
+                  size: 87
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_rock
+                  renameTo: null
+                  size: 99
+                  wrapText: null
+                  displayFormat: null
+                - originalName: release_year_spread
+                  renameTo: null
+                  size: 163
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: second_genre
+                  renameTo: null
+                  size: 128
+                  wrapText: null
+                  displayFormat: null
+                - originalName: top_genre
+                  renameTo: null
+                  size: 115
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_votes
+                  renameTo: null
+                  size: 112
+                  wrapText: null
+                  displayFormat: null
+                - originalName: voter_name
+                  renameTo: null
+                  size: 136
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: CODE
+          cellId: 019d6ffc-b45e-7000-8a55-d9181cee1ea9
+          cellLabel: Voter Taste Categories Heatmap
+          config:
+            source: |-
+              cols = ['pct_rock', 'pct_pop', 'pct_hip_hop', 'pct_country', 'pct_rap', 'pct_rb',
+                      'avg_release_year', 'release_year_spread', 'median_stream_count', 'pct_charted']
+
+              labels = ['% Rock', '% Pop', '% Hip-Hop', '% Country', '% Rap', '% R&B',
+                        'Avg Release Year', 'Release Year Spread', 'Median Streams', '% Charted']
+
+              df_v = voter_profiles.set_index('voter_name')[cols].copy()
+              pctl_v = df_v.rank(pct=True).mul(100).round(0).fillna(0).astype(int)
+              pctl_v = pctl_v.sort_index()
+
+              fig = go.Figure(data=go.Heatmap(
+                  z=pctl_v.values,
+                  x=labels,
+                  y=pctl_v.index.tolist(),
+                  colorscale='Mint',
+                  zmid=50,
+                  text=pctl_v.values.astype(str),
+                  texttemplate='%{text}',
+                  textfont=dict(size=10),
+                  colorbar=dict(title='Percentile'),
+                  hovertemplate='<b>%{y}</b><br>%{x}: %{z:.2f}<extra></extra>'
+              ))
+
+              fig.update_layout(
+                  title=dict(text='Voting Taste Fingerprints by Voter', font=dict(size=18)),
+                  xaxis=dict(title='', side='top', tickangle=-30, tickfont=dict(size=11)),
+                  yaxis=dict(title='', autorange='reversed', dtick=1),
+                  height=max(500, len(pctl_v) * 28 + 160),
+                  width=750,
+                  margin=dict(l=140, r=40, t=100, b=30),
+                  font=dict(size=12)
+              )
+
+              fig.show()
+        - cellType: CODE
+          cellId: 019d6ffc-f869-7000-a1bd-de702aaedfe0
+          cellLabel: Voter Taste Match Pairs
+          config:
+            source: |-
+              profile_cols_v = ['pct_rock', 'pct_pop', 'pct_hip_hop', 'pct_country', 'pct_rap', 'pct_rb',
+                                'avg_release_year', 'release_year_spread', 'median_stream_count', 'pct_charted']
+
+              df_vm = voter_profiles.set_index('voter_name')[profile_cols_v].copy()
+              pctl_vm = df_vm.rank(pct=True).mul(100).fillna(0)
+
+              prevalence_v = (df_vm > 0).mean()
+              weights_v = prevalence_v.values
+              weighted_pctl_v = pctl_vm.values * weights_v[None, :]
+
+              vals_v = weighted_pctl_v
+              n_v = len(vals_v)
+              dist_matrix_v = np.sqrt(((vals_v[:, None, :] - vals_v[None, :, :]) ** 2).sum(axis=2))
+
+              dist_df_v = pd.DataFrame(dist_matrix_v, index=pctl_vm.index, columns=pctl_vm.index)
+              np.fill_diagonal(dist_df_v.values, np.inf)
+
+              voter_taste_matches = dist_df_v.idxmin(axis=1).rename('closest_match')
+              voter_match_distances = dist_df_v.min(axis=1).rename('distance')
+
+              voter_taste_match_df = pd.DataFrame({
+                  'voter': voter_taste_matches.index,
+                  'closest_match': voter_taste_matches.values,
+                  'distance': voter_match_distances.values.round(1)
+              }).sort_values('distance')
+              voter_taste_match_df
+        - cellType: CODE
+          cellId: 019d6ffe-1e2a-7aac-89b1-5d47f1741975
+          cellLabel: Voter Taste Match Network Graph
+          config:
+            source: |-
+              df = voter_taste_match_df.copy()
+
+              nodes = list(set(df['voter'].tolist() + df['closest_match'].tolist()))
+              node_idx = {n: i for i, n in enumerate(nodes)}
+              n = len(nodes)
+
+              edges = []
+              edge_set = set()
+              for _, row in df.iterrows():
+                  a, b, d = row['voter'], row['closest_match'], row['distance']
+                  edges.append((a, b, d))
+                  edge_set.add((a, b))
+
+              mutual = set()
+              for a, b, d in edges:
+                  if (b, a) in edge_set:
+                      mutual.add((min(a, b), max(a, b)))
+
+              np.random.seed(42)
+
+              adj_list = {i: set() for i in range(n)}
+              for a, b, d in edges:
+                  i, j = node_idx[a], node_idx[b]
+                  adj_list[i].add(j)
+                  adj_list[j].add(i)
+
+              visited = set()
+              clusters = []
+              for start in range(n):
+                  if start in visited:
+                      continue
+                  component = []
+                  queue = [start]
+                  while queue:
+                      node = queue.pop(0)
+                      if node in visited:
+                          continue
+                      visited.add(node)
+                      component.append(node)
+                      for neighbor in adj_list[node]:
+                          if neighbor not in visited:
+                              queue.append(neighbor)
+                  clusters.append(component)
+
+              clusters.sort(key=len, reverse=True)
+
+              def layout_cluster(member_idxs, cluster_edges):
+                  cn = len(member_idxs)
+                  if cn == 1:
+                      return np.array([[0.0, 0.0]])
+                  local_idx = {g: i for i, g in enumerate(member_idxs)}
+                  angles = np.linspace(0, 2 * np.pi, cn, endpoint=False)
+                  cpos = np.column_stack([np.cos(angles), np.sin(angles)]) * (0.5 + cn * 0.15)
+                  for iteration in range(400):
+                      forces = np.zeros((cn, 2))
+                      for i in range(cn):
+                          for j in range(i + 1, cn):
+                              diff = cpos[i] - cpos[j]
+                              dist = max(np.linalg.norm(diff), 0.01)
+                              rep = diff / dist * (0.5 / (dist ** 2))
+                              forces[i] += rep
+                              forces[j] -= rep
+                      for a, b, d in cluster_edges:
+                          li, lj = local_idx[node_idx[a]], local_idx[node_idx[b]]
+                          diff = cpos[lj] - cpos[li]
+                          dist = max(np.linalg.norm(diff), 0.01)
+                          ideal = 0.8 + (d / 80) * 0.6
+                          f = (dist - ideal) * 0.05
+                          forces[li] += diff / dist * f
+                          forces[lj] -= diff / dist * f
+                      center = cpos.mean(axis=0)
+                      forces -= (cpos - center) * 0.01
+                      step = max(0.1 * (1 - iteration / 400), 0.003)
+                      cpos += forces * step
+                  cpos -= cpos.mean(axis=0)
+                  return cpos
+
+              cluster_sets = [set(c) for c in clusters]
+              pos = np.zeros((n, 2))
+
+              cluster_positions = []
+              cluster_radii = []
+              for ci, members in enumerate(clusters):
+                  member_set = cluster_sets[ci]
+                  c_edges = [(a, b, d) for a, b, d in edges if node_idx[a] in member_set]
+                  cpos = layout_cluster(members, c_edges)
+                  if len(members) > 1:
+                      radius = np.max(np.linalg.norm(cpos - cpos.mean(axis=0), axis=1)) + 1.5
+                  else:
+                      radius = 1.0
+                  cluster_positions.append(cpos)
+                  cluster_radii.append(radius)
+
+              n_clusters = len(clusters)
+              if n_clusters == 1:
+                  cluster_centers = [np.array([0.0, 0.0])]
+              else:
+                  total_radius = sum(cluster_radii) * 1.2
+                  ring_radius = max(total_radius / np.pi, max(cluster_radii) * 2.5)
+                  cluster_angles = np.linspace(0, 2 * np.pi, n_clusters, endpoint=False)
+                  cluster_centers = [ring_radius * np.array([np.cos(a), np.sin(a)]) for a in cluster_angles]
+                  for _ in range(100):
+                      moved = False
+                      for i in range(n_clusters):
+                          for j in range(i + 1, n_clusters):
+                              diff = cluster_centers[i] - cluster_centers[j]
+                              dist = np.linalg.norm(diff)
+                              min_dist = cluster_radii[i] + cluster_radii[j] + 1.5
+                              if dist < min_dist and dist > 0.01:
+                                  push = (diff / dist) * (min_dist - dist) * 0.55
+                                  cluster_centers[i] += push
+                                  cluster_centers[j] -= push
+                                  moved = True
+                      if not moved:
+                          break
+
+              for ci, members in enumerate(clusters):
+                  cpos = cluster_positions[ci]
+                  center = cluster_centers[ci]
+                  for li, gi in enumerate(members):
+                      pos[gi] = cpos[li] + center
+
+              edge_idx_pairs = [(node_idx[a], node_idx[b]) for a, b, d in edges]
+
+              def segments_intersect(p1, p2, p3, p4):
+                  d1 = p2 - p1
+                  d2 = p4 - p3
+                  cross = d1[0] * d2[1] - d1[1] * d2[0]
+                  if abs(cross) < 1e-10:
+                      return False
+                  t = ((p3[0] - p1[0]) * d2[1] - (p3[1] - p1[1]) * d2[0]) / cross
+                  u = ((p3[0] - p1[0]) * d1[1] - (p3[1] - p1[1]) * d1[0]) / cross
+                  return 0.05 < t < 0.95 and 0.05 < u < 0.95
+
+              def count_crossings_for_node(ni, candidate_pos):
+                  crossings = 0
+                  my_edges = [(ei, e) for ei, e in enumerate(edge_idx_pairs) if ni in e]
+                  other_edges = [(ei, e) for ei, e in enumerate(edge_idx_pairs) if ni not in e]
+                  for _, (ia, ib) in my_edges:
+                      pa = candidate_pos if ia == ni else pos[ia]
+                      pb = candidate_pos if ib == ni else pos[ib]
+                      for _, (ic, id_) in other_edges:
+                          if len({ia, ib, ic, id_}) < 4:
+                              continue
+                          if segments_intersect(pa, pb, pos[ic], pos[id_]):
+                              crossings += 1
+                  return crossings
+
+              leaf_edges = {}
+              for a, b, d in edges:
+                  i = node_idx[a]
+                  out_count = sum(1 for aa, _, _ in edges if node_idx[aa] == i)
+                  in_count = sum(1 for _, bb, _ in edges if node_idx[bb] == i)
+                  if out_count == 1 and in_count == 0:
+                      leaf_edges[i] = node_idx[b]
+
+              for leaf_i, target_j in leaf_edges.items():
+                  current_crossings = count_crossings_for_node(leaf_i, pos[leaf_i])
+                  if current_crossings == 0:
+                      continue
+                  diff = pos[leaf_i] - pos[target_j]
+                  radius = np.linalg.norm(diff)
+                  if radius < 0.01:
+                      continue
+                  current_angle = np.arctan2(diff[1], diff[0])
+                  best_pos = pos[leaf_i].copy()
+                  best_crossings = current_crossings
+                  for angle_offset in np.linspace(-np.pi, np.pi, 72, endpoint=False):
+                      candidate_angle = current_angle + angle_offset
+                      candidate = pos[target_j] + radius * np.array([np.cos(candidate_angle), np.sin(candidate_angle)])
+                      too_close = any(np.linalg.norm(candidate - pos[k]) < 0.8 for k in range(n) if k != leaf_i)
+                      if too_close:
+                          continue
+                      cx = count_crossings_for_node(leaf_i, candidate)
+                      if cx < best_crossings:
+                          best_crossings = cx
+                          best_pos = candidate
+                          if cx == 0:
+                              break
+                  pos[leaf_i] = best_pos
+
+              in_degree = {nd: 0 for nd in nodes}
+              for _, row in df.iterrows():
+                  in_degree[row['closest_match']] += 1
+
+              max_in = max(in_degree.values()) if max(in_degree.values()) > 0 else 1
+              node_sizes = {nd: 20 + 20 * (in_degree[nd] / max_in) for nd in nodes}
+
+              d_min, d_max = df['distance'].min(), df['distance'].max()
+
+              def edge_width(d):
+                  return 1.2 + 4.5 * (1 - (d - d_min) / (d_max - d_min))
+
+              plot_w, plot_h = 950, 720
+              margin_lr, margin_tb = 20, 90
+              data_x_range = pos[:, 0].max() - pos[:, 0].min()
+              data_y_range = pos[:, 1].max() - pos[:, 1].min()
+              px_per_unit_x = (plot_w - margin_lr) / max(data_x_range, 0.01)
+              px_per_unit_y = (plot_h - margin_tb) / max(data_y_range, 0.01)
+              px_per_unit = min(px_per_unit_x, px_per_unit_y)
+
+              def node_radius_data(nd):
+                  return (node_sizes[nd] / 2 + 2) / px_per_unit
+
+              edge_midpoints = []
+              edge_dirs = []
+              for a, b, d in edges:
+                  i, j = node_idx[a], node_idx[b]
+                  mx, my = (pos[i][0] + pos[j][0]) / 2, (pos[i][1] + pos[j][1]) / 2
+                  dx, dy = pos[j][0] - pos[i][0], pos[j][1] - pos[i][1]
+                  ln = np.sqrt(dx**2 + dy**2)
+                  edge_midpoints.append((mx, my))
+                  edge_dirs.append((dx / ln if ln > 0 else 0, dy / ln if ln > 0 else 0))
+
+              edge_offsets = [0.0] * len(edges)
+              for ei in range(len(edges)):
+                  for ej in range(ei + 1, len(edges)):
+                      a1, b1, _ = edges[ei]
+                      a2, b2, _ = edges[ej]
+                      pair1 = (min(a1, b1), max(a1, b1))
+                      pair2 = (min(a2, b2), max(a2, b2))
+                      if pair1 == pair2:
+                          continue
+                      mx1, my1 = edge_midpoints[ei]
+                      mx2, my2 = edge_midpoints[ej]
+                      mid_dist = np.sqrt((mx1 - mx2)**2 + (my1 - my2)**2)
+                      dx1, dy1 = edge_dirs[ei]
+                      dx2, dy2 = edge_dirs[ej]
+                      parallel = abs(dx1 * dx2 + dy1 * dy2)
+                      if mid_dist < 1.5 and parallel > 0.7:
+                          offset_amount = 0.15
+                          edge_offsets[ei] += offset_amount
+                          edge_offsets[ej] -= offset_amount
+
+              fig = go.Figure()
+
+              for idx, (a, b, d) in enumerate(edges):
+                  pair = (min(a, b), max(a, b))
+                  is_mut = pair in mutual
+                  i, j = node_idx[a], node_idx[b]
+                  x0, y0 = pos[i]
+                  x1, y1 = pos[j]
+
+                  norm = (d - d_min) / (d_max - d_min)
+                  if is_mut:
+                      opacity = 0.9 - 0.25 * norm
+                      color = f"rgba(21,101,192,{opacity})"
+                  else:
+                      gray = int(160 + 60 * norm)
+                      opacity = 0.65 - 0.15 * norm
+                      color = f"rgba({gray},{gray},{gray},{opacity})"
+
+                  dx, dy = x1 - x0, y1 - y0
+                  seg_len = np.sqrt(dx**2 + dy**2)
+
+                  if is_mut and seg_len > 0:
+                      perp_x, perp_y = -dy / seg_len * 0.06, dx / seg_len * 0.06
+                      x0 += perp_x; y0 += perp_y
+                      x1 += perp_x; y1 += perp_y
+                  elif edge_offsets[idx] != 0 and seg_len > 0:
+                      perp_x = -dy / seg_len * edge_offsets[idx]
+                      perp_y = dx / seg_len * edge_offsets[idx]
+                      x0 += perp_x; y0 += perp_y
+                      x1 += perp_x; y1 += perp_y
+
+                  r_src = node_radius_data(a)
+                  r_tgt = node_radius_data(b)
+                  dx2, dy2 = x1 - x0, y1 - y0
+                  seg_len2 = np.sqrt(dx2**2 + dy2**2)
+                  if seg_len2 > (r_src + r_tgt):
+                      x0 += dx2 / seg_len2 * r_src
+                      y0 += dy2 / seg_len2 * r_src
+                      x1 -= dx2 / seg_len2 * r_tgt
+                      y1 -= dy2 / seg_len2 * r_tgt
+
+                  arrow_x = x0 + 0.85 * (x1 - x0)
+                  arrow_y = y0 + 0.85 * (y1 - y0)
+
+                  w = edge_width(d)
+
+                  fig.add_trace(go.Scatter(
+                      x=[x0, x1], y=[y0, y1],
+                      mode='lines',
+                      line=dict(width=w, color=color),
+                      hoverinfo='text',
+                      text=f"{'⟷ MUTUAL' if is_mut else '→'} {a} → {b}<br>Distance: {d:.1f}",
+                      showlegend=False
+                  ))
+
+                  fig.add_annotation(
+                      x=x1, y=y1, ax=arrow_x, ay=arrow_y,
+                      xref='x', yref='y', axref='x', ayref='y',
+                      showarrow=True, arrowhead=2, arrowsize=0.8, arrowwidth=max(w * 0.5, 1),
+                      arrowcolor=color, opacity=0.85
+                  )
+
+              node_x = [pos[node_idx[nd]][0] for nd in nodes]
+              node_y = [pos[node_idx[nd]][1] for nd in nodes]
+              node_sizes_list = [node_sizes[nd] for nd in nodes]
+              node_colors = []
+              for nd in nodes:
+                  is_in_mutual = any(nd in (a, b) for a, b in mutual)
+                  if is_in_mutual:
+                      node_colors.append('#1565C0')
+                  elif in_degree[nd] >= 2:
+                      node_colors.append('#E65100')
+                  else:
+                      node_colors.append('#757575')
+
+              hover_text = []
+              for nd in nodes:
+                  matches_to = df[df['voter'] == nd]['closest_match'].tolist()
+                  matched_by = df[df['closest_match'] == nd]['voter'].tolist()
+                  is_in_mutual = any(nd in (a, b) for a, b in mutual)
+                  label = f"<b>{nd}</b><br>Points to: {', '.join(matches_to) if matches_to else 'N/A'}"
+                  label += f"<br>Matched by: {', '.join(matched_by) if matched_by else 'nobody'} ({in_degree[nd]})"
+                  if is_in_mutual:
+                      label += "<br>🔗 Mutual pair"
+                  hover_text.append(label)
+
+              short_names = []
+              for nd in nodes:
+                  if len(nd) > 14:
+                      parts = nd.split(' ')
+                      short_names.append(parts[0][:10] if len(parts) == 1 else parts[0])
+                  else:
+                      short_names.append(nd)
+
+              fig.add_trace(go.Scatter(
+                  x=node_x, y=node_y,
+                  mode='markers+text',
+                  marker=dict(size=node_sizes_list, color=node_colors, line=dict(width=1.8, color='white')),
+                  text=short_names,
+                  textposition='top center',
+                  textfont=dict(size=9, color='#222'),
+                  hoverinfo='text',
+                  hovertext=hover_text,
+                  showlegend=False
+              ))
+
+              for style, label in [('mutual', '⟷ Mutual match (blue)'), ('directed', '→ One-way match (gray)'), ('hub', '● Taste hub (2+ incoming)')]:
+                  color = '#1565C0' if style == 'mutual' else ('#E65100' if style == 'hub' else '#AAAAAA')
+                  if style == 'hub':
+                      fig.add_trace(go.Scatter(x=[None], y=[None], mode='markers',
+                          marker=dict(size=10, color=color), name=label))
+                  else:
+                      fig.add_trace(go.Scatter(x=[None], y=[None], mode='lines',
+                          line=dict(width=4 if style == 'mutual' else 1.5, color=color), name=label))
+
+              fig.update_layout(
+                  title=dict(
+                      text="Voter Taste Match Network<br><sup>Based on voting patterns · Thicker/darker = closer match · Blue = mutual pairs · Node size = # incoming</sup>",
+                      font=dict(size=15)),
+                  showlegend=True,
+                  legend=dict(x=0.005, y=0.01, bgcolor='rgba(255,255,255,0.9)', font=dict(size=11),
+                              bordercolor='#ddd', borderwidth=1),
+                  xaxis=dict(showgrid=False, zeroline=False, showticklabels=False, visible=False),
+                  yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, visible=False,
+                             scaleanchor='x', scaleratio=1),
+                  plot_bgcolor='white',
+                  width=950, height=720,
+                  margin=dict(l=10, r=10, t=80, b=10),
+                  hoverlabel=dict(font_size=12, bgcolor='white')
+              )
+
+              fig
+        - cellType: MARKDOWN
+          cellId: 019d73e9-1ee5-7666-b077-7827abc0fb16
+          cellLabel: ORIGINAL Network Cluster Descriptions
+          config:
+            source: |+
+              ORIGINAL Voter Network Cluster Descriptions
+              Six network clusters and their defining traits, based on what people vote for rather than what they submit:
+              1. "The Lena Han Gravitational Field" — Lena Han, Ellen Dunkel, todgillespie, Brian Waligorski, Alexandra Williams, Hawk Shannon, Nicole Henninger, agalloch88
+              The largest cluster, held together by Lena Han as the central hub (three voters independently match to her: Ellen, tod, and Brian). Rock ranges from 10–33%, pop from 16–40%. Widest range of any cluster in era (avg release year 1989–2003), streams (28M–248M median), and chart rate (20–57%). Top voted genres: Alternative Rock, Pop Rock, Soft Rock, New Wave. This group is less a cohesive taste bloc and more a solar system — diverse voters orbiting Lena Han's balanced middle-of-the-road profile. Also contains the two most isolated voters in the league: agalloch88 (99.3 distance to nearest match) and Nicole Henninger (82.5).
+
+              2. "The Dance-Pop Bloc" — Julia Duarte, juliajrh, Julie Zeglen, Paola, Joe Russell, Alyssa
+              Julia Duarte is the hub here (three incoming: juliajrh, Julie Zeglen, Paola). Pop-heavy voting (20–39%), moderate rock (23–30%), with the highest median streams in the network (203M–387M) and strong chart affinity (45–66%). Top voted genres: Dance-Pop, Disco, Pop Rock, Emo-Pop. The mainstream reward crew — they consistently give points to recognizable, high-streaming, chart-friendly tracks.
+
+              3. "The Pop-Chart Voters" — bri, Zeynep Ece, Henry Savage
+              bri ↔ Zeynep Ece are a mutual pair; Henry Savage points to bri. Pop-leaning (31–40%), low rock (15–27%), zero hip-hop. High median streams (256M–466M) and strong chart rates (60–62%). Henry is the outlier with the narrowest era spread (4.9 years) and highest streams (466M) — he votes almost exclusively for recent, popular tracks. Top voted genres: Contemporary R&B, Dance-Pop, Pop Rock, Jerk Rap, Emo-Pop.
+
+              4. "The Retro Rock Balanced Pair" — Elizabeth Flynn, sabrinavourvoulias
+              Mutual pair with a tight match (48.7). Nearly identical rock/pop split (~31–36% each), both with ~1% hip-hop. Oldest average era in the voter network (1990–1993), widest release year spread (18 years), and moderate streams (202M–256M). Top voted genres: Pop Rock, Folk Pop, Dance-Pop. They reward a balanced, era-spanning mix — not chasing hits, not digging deep cuts, just voting for quality across decades.
+
+              5. "The Steady Rockers" — katyvfry, Jim Anton, AllWorkAndLowPay
+              katyvfry ↔ Jim Anton are mutual; AllWorkAndLowPay points to katyvfry. The most rock-heavy voter cluster (28–42%), with pop secondary (23–33%). Vintage-leaning era (avg 1990–1994), moderate streams (199M–229M), moderate chart rates (53–57%). Top voted genres: Folk Pop, Pop Rock, Emo-Pop, Folk Rock. They reward rock-forward, mid-stream tracks from the late '80s through '90s — not obscure, not mainstream, just solidly rock.
+
+              6. "The Chart Maximalists" — Benjamin Parker, Juliana Okereke
+              Mutual pair (68.5 — the most distant mutual match in the network). Highest collective chart affinity of any cluster (68–73%) and highest median streams (325–528M). Rock/pop balanced (34–35% rock, 32–38% pop). Top voted genres: Pop Rock, Alternative Rock, Yacht Rock. They vote for songs that chart and stream big — the most commercially-oriented voter pair in the league.
+
+        - cellType: TEXT
+          cellId: 019d700b-e1ad-7666-af4b-3d3ab9458aec
+          cellLabel: null
+          config:
+            richText:
+              - type: h2
+                children:
+                  - text: Updated Voter Network Cluster Descriptions
+              - type: h4
+                children:
+                  - text: "Four network clusters based on the prevalence-weighted 10D voter taste profiles:"
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: 1. "The Elizabeth Flynn Solar System"
+                  - text: " — Elizabeth Flynn, sabrinavourvoulias, Brian Waligorski, Lena Han, AllWorkAndLowPay, Hawk Shannon, Nicole Henninger, todgillespie, Jim Anton, katyvfry, Joe Russell"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: A massive 11-member cluster with Elizabeth Flynn as the gravitational center — five voters point to her (Brian, Lena, Hawk, tod, plus mutual with sabrina). Rock-heavy range (48–66%), with R&B crossover throughout (5.7–18.6%). Spans from tod's deep-cut voting (56M streams, 41% charted) to Joe's pop lean (53% pop), united mostly by Elizabeth's balanced mid-league profile rather than genuine shared taste.
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: 2. "The Dance-Pop Mainstream"
+                  - text: " — Julie Zeglen, Julia Duarte, bri, Paola"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Julie ↔ Julia Duarte are the mutual core (47.6); bri → Julie and Paola → bri chain outward. Highest median streams of any cluster (256M–404M), strong chart rates (62–65%), and the most balanced rock/pop split (~42–53% rock, 43–47% pop). They reward recognizable, chart-friendly, dance-pop-leaning tracks.
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: 3. "The R&B-Tinted Voters"
+                  - text: " — Zeynep Ece, Juliana Okereke, Alexandra Williams"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Zeynep ↔ Juliana are mutual (80.9); Alexandra points to Zeynep. Distinguished by the highest R&B representation of any cluster (12–16%) and Juliana's league-leading chart rate (77.2%). Moderate rock/pop balanced (46–51% rock, 35–40% pop) with contemporary R&B and dance-pop as top genres.
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: 4. "The Disco Connection"
+                  - text: " — Ellen Dunkel, juliajrh"
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Mutual pair (81.7 — the highest mutual distance in the network, making this a loose match at best). Both share a disco affinity and similar rock/pop balance (~51% rock, 45% pop). Ellen skews older (avg 1994, 129M streams) while juliajrh is more current and chart-friendly (avg 1996, 241M, 66% charted).
+              - type: h3
+                children:
+                  - text: Changes from the prior (7D unweighted) model
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Collapsed from 6 clusters to 4
+                          - text: ' — the expanded genre dimensions and prevalence weighting caused massive consolidation around Elizabeth Flynn, absorbing the old "Steady Rockers" (katyvfry, Jim, AllWork) and pulling in voters who were previously in the "Lena Han Gravitational Field."'
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Elizabeth Flynn replaced Lena Han as the central hub
+                          - text: " — in the prior model, Lena Han anchored the largest cluster. Now Elizabeth's broader profile (59% rock, 40% pop, 12% R&B) is the closest match for 5 voters."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: Ellen Dunkel ↔ juliajrh
+                          - text: " is a new pairing that didn't exist before — both were in different clusters in the 7D model."
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - bold: true
+                            text: The excluded submitters
+                          - text: ' (Alyssa, agalloch88, Henry Savage, Benjamin Parker) previously occupied spots in "Dance-Pop Bloc," "Pop-Chart Voters," and "Chart Maximalists."'
+        - cellType: MARKDOWN
+          cellId: 019d73f1-d44e-7666-b095-88045aefda4e
+          cellLabel: ORIGINAL submitting vs voting taste
+          config:
+            source: |
+              Findings: Submitting vs. Voting Taste
+              The submitter and voter taste analyses measure two different things: what you choose to share vs. what you reward when others share it. Most people's closest taste match changes between the two.
+              Pairs that shift:
+              Brian Waligorski ↔ todgillespie are the #2 closest submitter pair (36.7) — they submit similar music. But as voters, Brian's closest match is Lena Han and tod's is also Lena Han. Their voting profiles diverge from their submitting profiles; they submit like each other, but they vote like Lena Han. 
+              bri ↔ juliajrh are the tightest submitter match (35.2), but when voting, bri aligns most with Zeynep Ece and juliajrh with Julia Duarte.
+              Ellen Dunkel ↔ Hawk Shannon are mutual submitter matches, but as voters Ellen's closest match is Lena Han and Hawk's is Alexandra Williams.
+              Lena Han is a mid-field submitter (closest to Paola, distance 68.3) but becomes the top voter taste hub — she's the closest voter match for Ellen Dunkel, todgillespie, and Brian Waligorski.
+
+              Pairs that hold:
+              Julia Duarte ↔ Juliana Okereke are mutual submitter matches; as voters Juliana still matches to Julia (though Julia's own closest voter match shifts to juliajrh).
+              Elizabeth Flynn ↔ sabrinavourvoulias are a mutual voter match (48.7) — they weren't paired as submitters, where Elizabeth matched to AllWorkAndLowPay instead.
+
+              What this suggests: People tend to submit music that reflects a narrower or more curated slice of their taste — maybe a favorite genre, a deep cut, or something that fits the round theme in a particular way. But when voting, the full breadth of what they actually enjoy comes through, often rewarding mainstream-leaning or cross-genre picks they wouldn't have submitted themselves.
+        - cellType: MARKDOWN
+          cellId: 019d73ef-4098-7111-8409-974133f174af
+          cellLabel: "Updated Findings: Submitting vs. Voting Taste"
+          config:
+            source: |-
+              ## Updated Findings: Submitting vs. Voting Taste
+
+              The submitter and voter taste analyses measure two different things: **what you choose to share** vs. **what you reward when others share it**. Most people's closest taste match changes between the two.
+
+              **Pairs that shift:**
+
+              - **Alexandra Williams ↔ Brianna Malloy** are the tightest submitter pair (46.5, mutual) — they submit the most similar music in the league. But as voters, they completely diverge: Alexandra matches Zeynep Ece (87.8) and Brianna matches Julie Zeglen (49.2).
+              - **Zeynep Ece ↔ Nicole Henninger** are mutual submitter matches (51.8), but as voters they completely split — Zeynep shifts to Juliana Okereke (82.1, mutual) and Nicole shifts to Alexandra Williams (109.7).
+              - **Juliana Okereke ↔ Julia Haslanger** are mutual submitter matches (57.4), but as voters each finds a new mutual partner — Juliana pairs with Zeynep Ece (82.1) and Julia Haslanger pairs with Ellen Dunkel (76.4).
+              - **Ellen Dunkel ↔ Hawk Shannon** are mutual submitter matches (58.0), but as voters Ellen pairs with Julia Haslanger (76.4, mutual) and Hawk shifts to Elizabeth Flynn (82.1).
+              - **Elizabeth Flynn** shifts from a mid-tier submitter (closest to Jim Anton, 57.2) to the dominant voter hub — mutual with Sabrina Vourvoulias (51.1), plus three one-directional matches pointing in: Brian Waligorski (64.1), Lena Han (64.5), and Hawk Shannon (82.1).
+
+              **No pair holds as mutual in both networks.** The closest is **Jim Anton ↔ Scott Anton** — mutual as submitters (48.7) and Jim still points to Scott as a voter (81.3) — but the match weakens considerably and becomes one-directional, as Scott shifts to Brian Waligorski (78.0).
+
+              **Voter-only pairings:**
+
+              - **Zeynep Ece ↔ Juliana Okereke** (82.1, mutual) — not connected as submitters, where Zeynep matches Nicole Henninger and Juliana matches Julia Haslanger. This pairing only emerges in what they vote for.
+              - **Julia Duarte ↔ Julie Zeglen** (49.2, mutual) — as submitters, Julia matches Julia Haslanger and Julie matches Juliana Okereke. Their voting alignment is completely invisible in the submitter network.
+              - **Elizabeth Flynn ↔ Sabrina Vourvoulias** (51.1, mutual) — as submitters, Elizabeth matches Jim Anton and Sabrina matches Joe Russell. Another voter-only pairing.
+
+              **What this suggests:** People tend to submit music that reflects a narrower or more curated slice of their taste — maybe a favorite genre, a deep cut, or something that fits the round theme in a particular way. But when voting, the full breadth of what they actually enjoy comes through. The fact that no mutual pair survives intact across both networks underscores how different these two modes really are. Elizabeth Flynn's rise from mid-pack submitter to the league's central voter hub is the clearest example: her voting profile is a balanced middle ground that many people's actual preferences orbit around, even when those same people submit very different music.
+  - cellType: COLLAPSIBLE
+    cellId: 019d6feb-b950-7666-af32-22981441bd88 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: ✨️ Cumulative Points Throughout Season
+    config:
+      labelStyle: AUTO
+      cells:
+        - cellType: SQL
+          cellId: 019d6f3d-7fc5-7116-bb43-7f1ca257eede
+          cellLabel: Cumulative Points by Submitter
+          config:
+            source: |-
+              select
+                  round_number,
+                  round_name,
+                  submitter_name,
+                  total_points,
+                  sum(total_points) over (partition by submitter_name order by round_number) as cumulative_points
+              from full_metadata_df
+              order by submitter_name, round_number
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: cumulative_points_df
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: cumulative_points
+                  renameTo: null
+                  size: 151
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 131
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 133
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: EXPLORE
+          cellId: 019d6f2e-a87f-7cc1-bd76-83d9f6491a5d
+          cellLabel: Cumulative Points by Round
+          config:
+            semanticProjectId: null
+            dataframe: cumulative_points_df
+            colorMappings:
+              bri: "#007DBE"
+              Paola: "#CD0785"
+              Alyssa: "#00A352"
+              Katy Fry: "#008D5C"
+              Lena Han: "#E66A1F"
+              juliajrh: "#00A69E"
+              katyvfry: "#008D5C"
+              Jim Anton: "#007DBE"
+              Zeynep Ece: "#7B2589"
+              agalloch88: "#004E96"
+              Joe Russell: "#00A69E"
+              Ryan Kirsch: "#E11B22"
+              Scott Anton: "#E66A1F"
+              Ellen Dunkel: "#CD0785"
+              Hawk Shannon: "#7B2589"
+              Henry Savage: "#004E96"
+              Julia Duarte: "#008D5C"
+              Julie Zeglen: "#F0AF13"
+              Paola Pérez: "#00A69E"
+              todgillespie: "#F0AF13"
+              total_points: "#004E96"
+              Tod Gillespie: "#F0AF13"
+              Brianna Malloy: "#00A352"
+              submitter_name: "#007DBE"
+              Benjamin Parker: "#F0AF13"
+              Elizabeth Flynn: "#E11B22"
+              Julia Haslanger: "#007DBE"
+              Juliana Okereke: "#00A352"
+              AllWorkAndLowPay: "#008D5C"
+              Brian Waligorski: "#E66A1F"
+              Nicole Henninger: "#E11B22"
+              Alexandra Williams: "#00A69E"
+              sabrinavourvoulias: "#00A352"
+              Sabrina Vourvoulias: "#004E96"
+            spec:
+              fields:
+                - id: 019d6f3e-2871-7116-87fe-c47f72df61ac
+                  axis:
+                    grid:
+                      style: solid
+                    ticks:
+                      count: 11
+                      minStep: 1
+                    hideTitle: false
+                    labelAngle: 0
+                  title: Round
+                  value: round_number
+                  channel: base-axis
+                  dataType: FLOAT
+                  seriesId: 019d6f3e-286f-7116-87fe-bce9c4f6b4a3
+                  fieldType: DIMENSION
+                  queryPath: []
+                  displayFormat:
+                    format: NUMBER
+                    currency: USD
+                    columnType: NUMBER
+                    showSeparators: false
+                    numDecimalDigits: 0
+                    abbreviateLargeNumbers: false
+                - id: 019d6f3e-2872-7116-87fe-cf86ffbcaaff
+                  axis:
+                    grid:
+                      style: solid
+                    zero: true
+                    ticks: {}
+                    hideTitle: false
+                    labelAngle: 0
+                  title: Cumulative Points
+                  value: cumulative_points
+                  channel: cross-axis
+                  dataType: FLOAT
+                  seriesId: 019d6f3e-286f-7116-87fe-bce9c4f6b4a3
+                  fieldType: DIMENSION
+                  queryPath: []
+                  aggregation: Sum
+                  displayFormat:
+                    format: NUMBER
+                    currency: USD
+                    columnType: NUMBER
+                    showSeparators: true
+                    numDecimalDigits: 0
+                    abbreviateLargeNumbers: false
+                - id: 019d6f3e-2872-7116-87fe-d3d7b1809c2f
+                  axis:
+                    ticks: {}
+                    hideTitle: false
+                  sort:
+                    mode: cross-axis-descending
+                  title: Submitter
+                  value: submitter_name
+                  channel: color
+                  dataType: VARCHAR
+                  seriesId: 019d6f3e-286f-7116-87fe-bce9c4f6b4a3
+                  fieldType: DIMENSION
+                  queryPath: []
+                  scaleType: string
+                  colorsBySeriesValues:
+                    Katy Fry: "#9BBF30"
+                    Julia Duarte: "#111418"
+                    Brian Waligorski: "#CFD3DE"
+                - id: 019d6f3e-2872-7116-87fe-dc18c4f49e64
+                  value: round_name
+                  channel: tooltip
+                  dataType: VARCHAR
+                  seriesId: 019d6f3e-286f-7116-87fe-bce9c4f6b4a3
+                  fieldType: DIMENSION
+                  queryPath: []
+              details:
+                fields:
+                  - value: round_number
+                    dataType: FLOAT
+                    fieldType: DIMENSION
+                    queryPath: []
+                  - value: submitter_name
+                    dataType: VARCHAR
+                    fieldType: DIMENSION
+                    queryPath: []
+                  - value: round_name
+                    dataType: VARCHAR
+                    fieldType: DIMENSION
+                    queryPath: []
+                enabled: false
+                showAllBaseTableDetailFields: false
+              viewType: visualization
+              rowTotals: true
+              chartConfig:
+                series:
+                  - id: 019d6f3e-286f-7116-87fe-bce9c4f6b4a3
+                    type: line
+                    color:
+                      source: color
+                settings:
+                  legend:
+                    position: right
+                orientation: vertical
+                seriesGroups:
+                  - - 019d6f3e-286f-7116-87fe-bce9c4f6b4a3
+              columnTotals: true
+              visualizationType: chart
+            displayTableConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: []
+              columnProperties:
+                - originalName: round_number
+                  renameTo: null
+                  size: 132
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points_sum
+                  renameTo: null
+                  size: 158
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+            resultVariables: []
+            resultIncludeDetailColumns: false
+            height: 658
+        - cellType: EXPLORE
+          cellId: 019d6f42-01de-7cc1-be32-7b7cd039b71b
+          cellLabel: null
+          config:
+            semanticProjectId: null
+            dataframe: full_metadata_df
+            colorMappings:
+              bri: "#7B2589"
+              Paola: "#E66A1F"
+              Alyssa: "#00A69E"
+              Katy Fry: "#007DBE"
+              Lena Han: "#00A352"
+              juliajrh: "#004E96"
+              katyvfry: "#007DBE"
+              Jim Anton: "#7B2589"
+              Zeynep Ece: "#E11B22"
+              agalloch88: "#CD0785"
+              Joe Russell: "#004E96"
+              Scott Anton: "#00A352"
+              Ellen Dunkel: "#E66A1F"
+              Hawk Shannon: "#E11B22"
+              Henry Savage: "#CD0785"
+              Julia Duarte: "#007DBE"
+              Julie Zeglen: "#008D5C"
+              Paola Pérez: "#00A69E"
+              todgillespie: "#008D5C"
+              Tod Gillespie: "#F0AF13"
+              Brianna Malloy: "#CD0785"
+              Benjamin Parker: "#008D5C"
+              Elizabeth Flynn: "#F0AF13"
+              Julia Haslanger: "#004E96"
+              Juliana Okereke: "#00A69E"
+              AllWorkAndLowPay: "#007DBE"
+              Brian Waligorski: "#00A352"
+              Nicole Henninger: "#F0AF13"
+              Alexandra Williams: "#004E96"
+              sabrinavourvoulias: "#00A69E"
+              Sabrina Vourvoulias: "#008D5C"
+            spec:
+              fields:
+                - id: 019d77da-d874-7000-ae34-1dbff6261267
+                  value: round_rank
+                  channel: cross-axis
+                  dataType: FLOAT
+                  seriesId: 019d6f42-01dd-7cc1-be32-5c3adb8010d2
+                  fieldType: COLUMN
+                  queryPath: []
+                  aggregation: Sum
+                - id: 019d6f42-2c52-7cc1-be3b-0261733c3467
+                  axis:
+                    grid:
+                      style: solid
+                    ticks:
+                      count: 11
+                  value: round_number
+                  channel: base-axis
+                  dataType: FLOAT
+                  seriesId: 019d6f42-01dd-7cc1-be32-5c3adb8010d2
+                  fieldType: COLUMN
+                  queryPath: []
+                - id: 019d6f42-579a-7cc1-be40-368e7d60d7c0
+                  value: submitter_name
+                  channel: color
+                  dataType: VARCHAR
+                  seriesId: 019d6f42-01dd-7cc1-be32-5c3adb8010d2
+                  fieldType: COLUMN
+                  queryPath: []
+              details:
+                fields:
+                  - value: round_number
+                    dataType: FLOAT
+                    fieldType: COLUMN
+                    queryPath: []
+                  - value: round_name
+                    dataType: VARCHAR
+                    fieldType: COLUMN
+                    queryPath: []
+                  - value: submitter_name
+                    dataType: VARCHAR
+                    fieldType: COLUMN
+                    queryPath: []
+                  - value: total_points
+                    dataType: FLOAT
+                    fieldType: COLUMN
+                    queryPath: []
+                enabled: false
+                showAllBaseTableDetailFields: false
+              viewType: visualization
+              rowTotals: true
+              chartConfig:
+                series:
+                  - id: 019d6f42-01dd-7cc1-be32-5c3adb8010d2
+                    type: line
+                settings:
+                  legend:
+                    position: right
+                orientation: vertical
+                seriesGroups:
+                  - - 019d6f42-01dd-7cc1-be32-5c3adb8010d2
+              columnTotals: true
+              visualizationType: chart
+            displayTableConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties: []
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+            resultVariables: []
+            resultIncludeDetailColumns: false
+            height: null
+  - cellType: COLLAPSIBLE
+    cellId: 019d6fec-12e6-7666-af36-5a91465f9e18 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: ✨️ Characteristics of Top Songs
+    config:
+      labelStyle: AUTO
+      cells:
+        - cellType: SQL
+          cellId: 019d6fdc-75fc-700c-a471-65edc77f10ef
+          cellLabel: Winning Songs (round_rank = 1)
+          config:
+            source: |-
+              select
+                  round_number,
+                  round_name,
+                  title,
+                  artist_s,
+                  submitter_name,
+                  total_points,
+                  total_voters,
+                  stream_count,
+                  release_year_int as release_year,
+                  manual_detailed_genre,
+                  is_rock,
+                  is_pop,
+                  is_hip_hop,
+                  is_country,
+                  is_rap,
+                  is_rb,
+                  peak_chart_position
+              from full_metadata_df
+              where round_rank = 1
+              order by round_number
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: winning_songs
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: artist_s
+                  renameTo: null
+                  size: 226
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_pop
+                  renameTo: null
+                  size: 120
+                  wrapText: null
+                  displayFormat: null
+                - originalName: is_rock
+                  renameTo: null
+                  size: 91
+                  wrapText: null
+                  displayFormat: null
+                - originalName: manual_detailed_genre
+                  renameTo: null
+                  size: 210
+                  wrapText: null
+                  displayFormat: null
+                - originalName: manual_genre
+                  renameTo: null
+                  size: 135
+                  wrapText: null
+                  displayFormat: null
+                - originalName: release_year
+                  renameTo: null
+                  size: 121
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_name
+                  renameTo: null
+                  size: 130
+                  wrapText: null
+                  displayFormat: null
+                - originalName: round_number
+                  renameTo: null
+                  size: 133
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 46
+                  wrapText: null
+                  displayFormat: null
+                - originalName: stream_count
+                  renameTo: null
+                  size: 126
+                  wrapText: null
+                  displayFormat: null
+                - originalName: submitter_name
+                  renameTo: null
+                  size: 140
+                  wrapText: null
+                  displayFormat: null
+                - originalName: title
+                  renameTo: null
+                  size: 363
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_points
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+                - originalName: total_voters
+                  renameTo: null
+                  size: 116
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: SQL
+          cellId: 019d6fdd-1b18-7000-80f8-856f44edefd9
+          cellLabel: Winners vs Non-Winners Comparison
+          config:
+            source: |-
+              select
+                  case when round_rank = 1 then 'Winner' else 'Non-winner' end as category,
+                  count(*) as n_songs,
+                  round(avg(total_points), 1) as avg_points,
+                  round(avg(total_voters), 1) as avg_voters,
+                  round(avg(try_cast(replace(stream_count, ',', '') as bigint)), 0) as avg_streams,
+                  round(median(try_cast(replace(stream_count, ',', '') as bigint)), 0) as median_streams,
+                  round(avg(release_year_int), 1) as avg_year,
+                  round(sum(is_rock) * 100.0 / count(*), 1) as pct_rock,
+                  round(sum(is_pop) * 100.0 / count(*), 1) as pct_pop,
+                  round(
+                      sum(
+                          case
+                              when
+                                  peak_chart_position not in ('-', '')
+                                  and peak_chart_position is not null
+                                  then 1
+                              else 0
+                          end
+                      )
+                      * 100.0
+                      / count(*),
+                      1
+                  ) as pct_charted
+              from full_metadata_df
+              group by category
+            dataFrameCell: true
+            dataConnectionId: null
+            resultVariableName: winner_comparison
+            useRichDisplay: true
+            enablePreview: true
+            sqlCellOutputType: PANDAS
+            useQueryMode: false
+            castDecimals: true
+            useNativeDates: true
+            outputFilteredResult: true
+            allowDuplicateColumns: false
+            tableDisplayConfig:
+              pageSize: 50
+              height: null
+              hideIcons: false
+              defaultColumnWidth: null
+              hideIndex: false
+              defaultSortColumn: null
+              defaultSortIndexColumn: null
+              defaultSortDirection: ASC
+              conditionalFormatting: null
+              calcs: null
+              filters: null
+              columnProperties:
+                - originalName: avg_points
+                  renameTo: null
+                  size: 111
+                  wrapText: null
+                  displayFormat: null
+                - originalName: avg_streams
+                  renameTo: null
+                  size: 121
+                  wrapText: null
+                  displayFormat: null
+                - originalName: avg_voters
+                  renameTo: null
+                  size: 110
+                  wrapText: null
+                  displayFormat: null
+                - originalName: avg_year
+                  renameTo: null
+                  size: 101
+                  wrapText: null
+                  displayFormat: null
+                - originalName: category
+                  renameTo: null
+                  size: 99
+                  wrapText: null
+                  displayFormat: null
+                - originalName: median_streams
+                  renameTo: null
+                  size: 142
+                  wrapText: null
+                  displayFormat: null
+                - originalName: n_songs
+                  renameTo: null
+                  size: 97
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_charted
+                  renameTo: null
+                  size: 117
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_pop
+                  renameTo: null
+                  size: 97
+                  wrapText: null
+                  displayFormat: null
+                - originalName: pct_rock
+                  renameTo: null
+                  size: 99
+                  wrapText: null
+                  displayFormat: null
+                - originalName: row-index-0
+                  renameTo: null
+                  size: 38
+                  wrapText: null
+                  displayFormat: null
+              columnOrdering: null
+              customColumnOrdering: null
+              pinnedColumns: null
+              hiddenColumns: null
+              pinIndexColumns: false
+              showAggregations: false
+              columnAggregations: null
+        - cellType: TEXT
+          cellId: 019d6fde-0b7a-7cc1-be54-a82e88e365da
+          cellLabel: null
+          config:
+            richText:
+              - type: h2
+                children:
+                  - text: Winning Songs Findings
+              - type: paragraph
+                children:
+                  - bold: true
+                    text: ""
+              - type: p
+                children:
+                  - text: "Winning songs share some common characteristics:"
+              - type: h4
+                children:
+                  - text: (1) They're overwhelmingly recognizable, well-known tracks
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: 72.7% charted vs 53.1% for non-winners, the biggest differentiator
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "7 of 11 winners had a Billboard peak position, including three top-3 hits (Thong Song #3, Just the Two of Us #2, Glamorous #1)"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Higher median streams (256M vs 181M), winners tend to be more popular songs
+              - type: h4
+                children:
+                  - text: (2) They skew older
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Average release year of 1987 vs 1997 for non-winners
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: The oldest winner is Buffalo Springfield's "For What It's Worth" (1966)
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Nothing after 2011 won
+              - type: h4
+                children:
+                  - text: (3) They're genre-balanced, not rock-heavy
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Winners are an even 45.5% rock / 45.5% pop split, compared to non-winners at 49.5% rock / 40.7% pop
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: "Non-winners actually have "
+                          - text: more
+                            italic: true
+                          - text: " rock than winners — the league doesn't reward guitar-driven tracks more than pop; it rewards broadly appealing songs that cross genre lines"
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Three winners have R&B/soul representation (Thong Song, Just the Two of Us, Signed Sealed Delivered)
+              - type: h4
+                children:
+                  - text: (4) They have high group consensus, not just high points
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Winners average 13.0 voters vs 7.6 for non-winners
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Not just high scores — winners garner votes from nearly everyone
+              - type: h4
+                children:
+                  - text: (5) They have wide genre diversity
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Winning genres range from disco to jerk rap to emo-pop-rock to progressive rock to contemporary R&B to motown sound
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: No single genre dominates; the common thread is broad recognizability, not a particular sound
+              - type: h4
+                children:
+                  - text: (6) They are not from one consistent submitter
+              - type: ul
+                children:
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: 9 different submitters won across 11 rounds
+                  - type: li
+                    children:
+                      - type: lic
+                        children:
+                          - text: Only Julie Zeglen and Hawk Shannon won twice
+  - cellType: COLLAPSIBLE
+    cellId: 019d78e0-5a10-7000-ae43-c4f54aa852b3 # DO NOT CHANGE - Hex uses this to match up cells when reimporting the file, and detect any changes to existing cells
+    cellLabel: Combine Data into User Profile Table
+    config:
+      labelStyle: AUTO
+      cells:
+        - cellType: CODE
+          cellId: 019d78dd-73b5-7002-9a5f-4b63131ac20f
+          cellLabel: Combined User Profiles
+          config:
+            source: |
+              
+              submitter_cluster_map = {
+                  'Alexandra Williams': 'The Chart-Friendly Mainstream',
+                  'Brianna Malloy': 'The Chart-Friendly Mainstream',
+                  'Paola Pérez': 'The Chart-Friendly Mainstream',
+                  'Katy Fry': 'The Chart-Friendly Mainstream',
+                  'Juliana Okereke': 'The Pop-Soul Network',
+                  'Julia Duarte': 'The Pop-Soul Network',
+                  'Julie Zeglen': 'The Pop-Soul Network',
+                  'Julia Haslanger': 'The Pop-Soul Network',
+                  'Lena Han': 'The Pop-Soul Network',
+                  'Brian Waligorski': 'The Rock Foundation',
+                  'Tod Gillespie': 'The Rock Foundation',
+                  'Jim Anton': 'The Rock Foundation',
+                  'Scott Anton': 'The Rock Foundation',
+                  'Elizabeth Flynn': 'The Rock Foundation',
+                  'Nicole Henninger': 'The Rock-Hip-Hop Bridge',
+                  'Zeynep Ece': 'The Rock-Hip-Hop Bridge',
+                  'Ellen Dunkel': 'The Classic Hitmakers',
+                  'Hawk Shannon': 'The Classic Hitmakers',
+                  'Joe Russell': 'The Genre Adventurers',
+                  'Sabrina Vourvoulias': 'The Genre Adventurers',
+              }
+
+              voter_cluster_map = {
+                  'Elizabeth Flynn': 'The Elizabeth Flynn Solar System',
+                  'Sabrina Vourvoulias': 'The Elizabeth Flynn Solar System',
+                  'Brian Waligorski': 'The Elizabeth Flynn Solar System',
+                  'Lena Han': 'The Elizabeth Flynn Solar System',
+                  'Scott Anton': 'The Elizabeth Flynn Solar System',
+                  'Hawk Shannon': 'The Elizabeth Flynn Solar System',
+                  'Nicole Henninger': 'The Elizabeth Flynn Solar System',
+                  'Tod Gillespie': 'The Elizabeth Flynn Solar System',
+                  'Jim Anton': 'The Elizabeth Flynn Solar System',
+                  'Katy Fry': 'The Elizabeth Flynn Solar System',
+                  'Joe Russell': 'The Elizabeth Flynn Solar System',
+                  'Julie Zeglen': 'The Dance-Pop Mainstream',
+                  'Julia Duarte': 'The Dance-Pop Mainstream',
+                  'Brianna Malloy': 'The Dance-Pop Mainstream',
+                  'Paola Pérez': 'The Dance-Pop Mainstream',
+                  'Zeynep Ece': 'The R&B-Tinted Voters',
+                  'Juliana Okereke': 'The R&B-Tinted Voters',
+                  'Alexandra Williams': 'The R&B-Tinted Voters',
+                  'Ellen Dunkel': 'The Disco Connection',
+                  'Julia Haslanger': 'The Disco Connection',
+              }
+
+              sub_prof = submitter_profiles.copy()
+              sub_prof['submitter_cluster'] = sub_prof['submitter_name'].map(submitter_cluster_map)
+
+              sub_match = taste_match_df[['submitter', 'closest_match', 'distance']].copy()
+              sub_match.columns = ['submitter_name', 'submitter_closest_match', 'submitter_match_distance']
+
+              combined = sub_prof.merge(sub_match, on='submitter_name', how='left')
+
+              voter_prof = voter_profiles.copy()
+              voter_prof['voter_cluster'] = voter_prof['voter_name'].map(voter_cluster_map)
+              voter_prof['submitter_name'] = voter_prof['voter_name']
+
+              voter_prof_renamed = voter_prof.rename(columns={
+                  c: f'voter_{c}' for c in voter_prof.columns
+                  if c not in ['submitter_name', 'voter_name', 'voter_cluster']
+              })
+
+              voter_match = voter_taste_match_df[['voter', 'closest_match', 'distance']].copy()
+              voter_match.columns = ['voter_name', 'voter_closest_match', 'voter_match_distance']
+              voter_prof_renamed = voter_prof_renamed.merge(voter_match, on='voter_name', how='left')
+
+              user_profiles = combined.merge(
+                  voter_prof_renamed, on='submitter_name', how='outer'
+              )
+
+              col_order = ['submitter_name', 'voter_name',
+                           'total_submissions', 'pct_rock', 'pct_pop', 'pct_hip_hop', 'pct_country', 'pct_rap', 'pct_rb',
+                           'avg_release_year', 'release_year_spread', 'median_stream_count', 'pct_charted',
+                           'top_genre', 'second_genre',
+                           'submitter_closest_match', 'submitter_match_distance', 'submitter_cluster',
+                           'voter_total_votes', 'voter_pct_rock', 'voter_pct_pop', 'voter_pct_hip_hop',
+                           'voter_pct_country', 'voter_pct_rap', 'voter_pct_rb',
+                           'voter_avg_release_year', 'voter_release_year_spread', 'voter_median_stream_count', 'voter_pct_charted',
+                           'voter_top_genre', 'voter_second_genre',
+                           'voter_closest_match', 'voter_match_distance', 'voter_cluster']
+              user_profiles = user_profiles[[c for c in col_order if c in user_profiles.columns]]
+              user_profiles = user_profiles.sort_values('submitter_name').reset_index(drop=True)
+              user_profiles
+appLayout:
+  visibleMetadataFields:
+    - NAME
+    - DESCRIPTION
+    - AUTHOR
+    - LAST_EDITED
+    - LAST_RUN
+    - CATEGORIES
+    - STATUS
+    - TABLE_OF_CONTENTS
+  fullWidth: false
+  tabs:
+    - name: Tab 1
+      rows: []
+sharedFilters: []
